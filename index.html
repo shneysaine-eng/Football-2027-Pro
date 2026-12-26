@@ -118,7 +118,7 @@ body {
     <button class="hotspot"
       style="left:31%;top:10%;width:41%;height:31%"
       aria-label="Carrière"
-      onclick="openSection('Carrière')"></button>
+      onclick="openCareer()"></button>
 
     <!-- Scénario -->
     <button class="hotspot"
@@ -363,5 +363,72 @@ function animate() {
 animate();
 </script>
 
+<div id="career" style="
+display:none;position:fixed;inset:0;z-index:30;
+background:#071b16;color:white;
+font-family:Arial;padding:18px;overflow:auto">
+
+<button onclick="closeCareer()" style="
+padding:12px;background:#d6ae45;border:0;border-radius:8px">
+← RETOUR
+</button>
+
+<h1 style="color:#e8c45d">ROYAL LIONS FC</h1>
+<p>MODE CARRIÈRE • FORMATION 4-3-3</p>
+
+<div style="
+background:#16783d;padding:15px;border-radius:12px;
+text-align:center">
+<h2>⚽ TON ÉQUIPE</h2>
+<h3>4 - 3 - 3</h3>
+<div style="font-size:25px">🥅</div>
+<p>Alex Morgan — GARDIEN</p>
+<p>Daniel Cruz • Marcus Silva</p>
+<p>Kevin James • Lucas Moreau</p>
+<p>David King • Samuel Costa • Noah Williams</p>
+<p>Rafael Santos • Ethan Brown • Leo Martin</p>
+</div>
+
+<h2 style="color:#e8c45d">EFFECTIF</h2>
+<div id="players"></div>
+
+<button onclick="alert('Le championnat arrive bientôt !')"
+style="width:100%;padding:16px;margin-top:15px;
+background:#d6ae45;border:0;border-radius:8px;font-weight:bold">
+COMMENCER LA SAISON
+</button>
+</div>
+
+<script>
+const squad = [
+["Alex Morgan","GARDIEN"],
+["Daniel Cruz","DÉFENSEUR"],
+["Marcus Silva","DÉFENSEUR"],
+["Kevin James","DÉFENSEUR"],
+["Lucas Moreau","DÉFENSEUR"],
+["David King","MILIEU"],
+["Samuel Costa","MILIEU"],
+["Noah Williams","MILIEU"],
+["Rafael Santos","ATTAQUANT"],
+["Ethan Brown","ATTAQUANT"],
+["Leo Martin","ATTAQUANT"]
+];
+
+document.getElementById("players").innerHTML =
+squad.map(p => `
+<div style="background:#18352c;padding:12px;
+margin:7px 0;border-radius:8px">
+⚽ ${p[0]} — ${p[1]}
+</div>`).join("");
+
+window.openCareer = function(){
+document.getElementById("career").style.display="block";
+};
+
+window.closeCareer = function(){
+document.getElementById("career").style.display="none";
+};
+</script>
+  
 </body>
 </html>
