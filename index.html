@@ -3,34 +3,140 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Football 2027 Pro</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
+      overflow: hidden;
       background: #071b16;
-      color: white;
       font-family: Arial, sans-serif;
-      text-align: center;
     }
-    h1 { color: #35e878; margin-top: 70px; }
-    p { color: #d5e8dc; }
-    button {
-      background: #20c968;
+    #game { width: 100vw; height: 100dvh; }
+    #title {
+      position: absolute;
+      top: 12px;
+      width: 100%;
+      text-align: center;
       color: white;
-      border: 0;
-      border-radius: 10px;
-      padding: 15px 30px;
-      font-size: 18px;
-      margin-top: 25px;
+      font-weight: bold;
+      text-shadow: 0 2px 5px black;
+      pointer-events: none;
+    }
+    #message {
+      position: absolute;
+      bottom: 18px;
+      width: 100%;
+      text-align: center;
+      color: white;
+      pointer-events: none;
     }
   </style>
 </head>
 <body>
-  <h1>FOOTBALL 2027 PRO</h1>
-  <p>Bienvenue dans ton jeu de football 3D !</p>
-  <button onclick="alert('Le jeu arrive bientôt !')">
-    JOUER
-  </button>
+  <div id="game"></div>
+  <div id="title">FOOTBALL 2027 PRO</div>
+  <div id="message">Terrain 3D — Première version</div>
+
+  <script type="module">
+    import * as THREE from
+      'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x87ceeb);
+
+    const camera = new THREE.PerspectiveCamera(
+      55, innerWidth / innerHeight, 0.1, 200
+    );
+    camera.position.set(0, 15, 19);
+    camera.lookAt(0, 0, 0);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true });
+    renderer.setSize(innerWidth, innerHeight);
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    document.getElementById('game').appendChild(renderer.domElement);
+
+    scene.add(new THREE.HemisphereLight(0xffffff, 0x456b36, 2));
+
+    const sun = new THREE.DirectionalLight(0xffffff, 2);
+    sun.position.set(5, 15, 8);
+    scene.add(sun);
+
+    // Pelouse
+    const grass = new THREE.Mesh(
+      new THREE.PlaneGeometry(18, 28),
+      new THREE.MeshStandardMaterial({ color: 0x168b38 })
+    );
+    grass.rotation.x = -Math.PI / 2;
+    scene.add(grass);
+
+    // Lignes blanches
+    function line(x1, z1, x2, z2) {
+      const points = [
+        new THREE.Vector3(x1, 0.025, z1),
+        new THREE.Vector3(x2, 0.025, z2)
+      ];
+      const geometry = new THREE.BufferGeometry().setFromPoints(points);
+      scene.add(new THREE.Line(
+        geometry,
+        new THREE.LineBasicMaterial({ color: 0xffffff })
+      ));
+    }
+
+    line(-9,-14,9,-14);
+    line(9,-14,9,14);
+    line(9,14,-9,14);
+    line(-9,14,-9,-14);
+    line(-9,0,9,0);
+
+    // Cercle central
+    const circle = new THREE.Mesh(
+      new THREE.RingGeometry(2.4, 2.46, 64),
+      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
+    );
+    circle.rotation.x = -Math.PI / 2;
+    circle.position.y = 0.03;
+    scene.add(circle);
+
+    // Ballon
+    const ball = new THREE.Mesh(
+      new THREE.SphereGeometry(0.35, 24, 24),
+      new THREE.MeshStandardMaterial({ color: 0xffffff })
+    );
+    ball.position.set(0, 0.35, 2);
+    scene.add(ball);
+
+    // Joueur de démonstration
+    const player = new THREE.Group();
+    const body = new THREE.Mesh(
+      new THREE.CylinderGeometry(0.35, 0.4, 1.2, 16),
+      new THREE.MeshStandardMaterial({ color: 0x1555dd })
+    );
+    body.position.y = 1;
+    player.add(body);
+
+    const head = new THREE.Mesh(
+      new THREE.SphereGeometry(0.28, 16, 16),
+      new THREE.MeshStandardMaterial({ color: 0xffc58b })
+    );
+    head.position.y = 1.8;
+    player.add(head);
+    player.position.set(0, 0, 5);
+    scene.add(player);
+
+    function animate() {
+      requestAnimationFrame(animate);
+      ball.rotation.x += 0.01;
+      renderer.render(scene, camera);
+    }
+    animate();
+
+    addEventListener('resize', () => {
+      camera.aspect = innerWidth / innerHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(innerWidth, innerHeight);
+    });
+  </script>
 </body>
 </html>
