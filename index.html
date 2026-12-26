@@ -2,141 +2,141 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Football 2027 Pro</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      overflow: hidden;
-      background: #071b16;
-      font-family: Arial, sans-serif;
-    }
-    #game { width: 100vw; height: 100dvh; }
-    #title {
-      position: absolute;
-      top: 12px;
-      width: 100%;
-      text-align: center;
-      color: white;
-      font-weight: bold;
-      text-shadow: 0 2px 5px black;
-      pointer-events: none;
-    }
-    #message {
-      position: absolute;
-      bottom: 18px;
-      width: 100%;
-      text-align: center;
-      color: white;
-      pointer-events: none;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football 2027 Pro</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#061b18;color:white;font-family:Arial,sans-serif}
+#game{position:fixed;inset:0}
+.menu{
+position:fixed;inset:0;z-index:5;
+background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.25)),
+linear-gradient(0deg,#061b18,transparent 65%);
+display:flex;flex-direction:column;justify-content:space-between;
+padding:25px 20px;
+}
+header{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:900;color:#43ed83}
+.edition{font-size:11px;color:#ddd}
+.content{max-width:430px}
+h1{font-size:38px;line-height:1.05;margin:0 0 10px}
+.subtitle{color:#b9d8c7}
+.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
+button{
+border:1px solid #ffffff55;border-radius:8px;
+background:#102d27;color:white;padding:17px 8px;
+font-size:15px;font-weight:bold
+}
+button.main{background:#20c96b;color:#061b18;border:0}
+button:active{transform:scale(.97)}
+footer{text-align:center;color:#a8b9b0;font-size:11px}
+#gameScreen{display:none;position:fixed;inset:0;z-index:6}
+#gameScreen button{position:absolute;top:15px;left:15px}
+@media(max-width:400px){h1{font-size:31px}}
+</style>
 </head>
 <body>
-  <div id="game"></div>
-  <div id="title">FOOTBALL 2027 PRO</div>
-  <div id="message">Terrain 3D — Première version</div>
+<div id="game"></div>
 
-  <script type="module">
-    import * as THREE from
-      'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+<div class="menu" id="menu">
+<header>
+<div class="logo">FOOTBALL 2027 PRO</div>
+<div class="edition">ÉDITION 2027</div>
+</header>
 
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x87ceeb);
+<div class="content">
+<p class="subtitle">LE FOOTBALL EST ENTRE TES MAINS</p>
+<h1>DEVENEZ<br>UNE LÉGENDE.</h1>
+<p class="subtitle">Construis ton équipe et entre sur le terrain.</p>
 
-    const camera = new THREE.PerspectiveCamera(
-      55, innerWidth / innerHeight, 0.1, 200
-    );
-    camera.position.set(0, 15, 19);
-    camera.lookAt(0, 0, 0);
+<div class="buttons">
+<button class="main" onclick="startGame()">▶ JOUER</button>
+<button onclick="comingSoon('Mon équipe')">👥 MON ÉQUIPE</button>
+<button onclick="comingSoon('Carrière')">🏆 CARRIÈRE</button>
+<button onclick="comingSoon('Tournois')">🥇 TOURNOIS</button>
+<button onclick="comingSoon('Événements')">🌍 ÉVÉNEMENTS</button>
+<button onclick="comingSoon('Paramètres')">⚙ PARAMÈTRES</button>
+</div>
+</div>
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true });
-    renderer.setSize(innerWidth, innerHeight);
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-    document.getElementById('game').appendChild(renderer.domElement);
+<footer>FOOTBALL 2027 PRO • VERSION DE DÉVELOPPEMENT</footer>
+</div>
 
-    scene.add(new THREE.HemisphereLight(0xffffff, 0x456b36, 2));
+<div id="gameScreen">
+<button onclick="backToMenu()">← MENU</button>
+</div>
 
-    const sun = new THREE.DirectionalLight(0xffffff, 2);
-    sun.position.set(5, 15, 8);
-    scene.add(sun);
+<script type="module">
+import * as THREE from
+'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-    // Pelouse
-    const grass = new THREE.Mesh(
-      new THREE.PlaneGeometry(18, 28),
-      new THREE.MeshStandardMaterial({ color: 0x168b38 })
-    );
-    grass.rotation.x = -Math.PI / 2;
-    scene.add(grass);
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x5685a0);
+const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
+camera.position.set(0,15,19);
+camera.lookAt(0,0,0);
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(innerWidth,innerHeight);
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+document.getElementById('game').appendChild(renderer.domElement);
 
-    // Lignes blanches
-    function line(x1, z1, x2, z2) {
-      const points = [
-        new THREE.Vector3(x1, 0.025, z1),
-        new THREE.Vector3(x2, 0.025, z2)
-      ];
-      const geometry = new THREE.BufferGeometry().setFromPoints(points);
-      scene.add(new THREE.Line(
-        geometry,
-        new THREE.LineBasicMaterial({ color: 0xffffff })
-      ));
-    }
+scene.add(new THREE.HemisphereLight(0xffffff,0x456b36,2));
+const sun=new THREE.DirectionalLight(0xffffff,2);
+sun.position.set(5,15,8);scene.add(sun);
 
-    line(-9,-14,9,-14);
-    line(9,-14,9,14);
-    line(9,14,-9,14);
-    line(-9,14,-9,-14);
-    line(-9,0,9,0);
+const grass=new THREE.Mesh(
+new THREE.PlaneGeometry(18,28),
+new THREE.MeshStandardMaterial({color:0x168b38}));
+grass.rotation.x=-Math.PI/2;scene.add(grass);
 
-    // Cercle central
-    const circle = new THREE.Mesh(
-      new THREE.RingGeometry(2.4, 2.46, 64),
-      new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.DoubleSide })
-    );
-    circle.rotation.x = -Math.PI / 2;
-    circle.position.y = 0.03;
-    scene.add(circle);
+function line(x1,z1,x2,z2){
+const g=new THREE.BufferGeometry().setFromPoints([
+new THREE.Vector3(x1,.025,z1),new THREE.Vector3(x2,.025,z2)]);
+scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffffff})));
+}
+line(-9,-14,9,-14);line(9,-14,9,14);
+line(9,14,-9,14);line(-9,14,-9,-14);
+line(-9,0,9,0);
 
-    // Ballon
-    const ball = new THREE.Mesh(
-      new THREE.SphereGeometry(0.35, 24, 24),
-      new THREE.MeshStandardMaterial({ color: 0xffffff })
-    );
-    ball.position.set(0, 0.35, 2);
-    scene.add(ball);
+const circle=new THREE.Mesh(new THREE.RingGeometry(2.4,2.46,64),
+new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
+circle.rotation.x=-Math.PI/2;circle.position.y=.03;scene.add(circle);
 
-    // Joueur de démonstration
-    const player = new THREE.Group();
-    const body = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.35, 0.4, 1.2, 16),
-      new THREE.MeshStandardMaterial({ color: 0x1555dd })
-    );
-    body.position.y = 1;
-    player.add(body);
+const ball=new THREE.Mesh(new THREE.SphereGeometry(.35,24,24),
+new THREE.MeshStandardMaterial({color:0xffffff}));
+ball.position.set(0,.35,2);scene.add(ball);
 
-    const head = new THREE.Mesh(
-      new THREE.SphereGeometry(0.28, 16, 16),
-      new THREE.MeshStandardMaterial({ color: 0xffc58b })
-    );
-    head.position.y = 1.8;
-    player.add(head);
-    player.position.set(0, 0, 5);
-    scene.add(player);
+const player=new THREE.Group();
+const body=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,1.2,16),
+new THREE.MeshStandardMaterial({color:0x1555dd}));
+body.position.y=1;player.add(body);
+const head=new THREE.Mesh(new THREE.SphereGeometry(.28,16,16),
+new THREE.MeshStandardMaterial({color:0xffc58b}));
+head.position.y=1.8;player.add(head);
+player.position.set(0,0,5);scene.add(player);
 
-    function animate() {
-      requestAnimationFrame(animate);
-      ball.rotation.x += 0.01;
-      renderer.render(scene, camera);
-    }
-    animate();
+window.startGame=()=>{
+document.getElementById('menu').style.display='none';
+document.getElementById('gameScreen').style.display='block';
+};
+window.backToMenu=()=>{
+document.getElementById('menu').style.display='flex';
+document.getElementById('gameScreen').style.display='none';
+};
+window.comingSoon=(name)=>alert(name+' : bientôt disponible !');
 
-    addEventListener('resize', () => {
-      camera.aspect = innerWidth / innerHeight;
-      camera.updateProjectionMatrix();
-      renderer.setSize(innerWidth, innerHeight);
-    });
-  </script>
+function animate(){
+requestAnimationFrame(animate);
+renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+camera.aspect=innerWidth/innerHeight;
+camera.updateProjectionMatrix();
+renderer.setSize(innerWidth,innerHeight);
+});
+</script>
 </body>
 </html>
