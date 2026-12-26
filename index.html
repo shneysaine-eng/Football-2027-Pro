@@ -3,151 +3,365 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Football 2027 Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>FOOTBALL 2027 PRO</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#061b18;color:white;font-family:Arial,sans-serif}
-#game{position:fixed;inset:0}
-.menu{
-position:fixed;inset:0;z-index:5;
-background:linear-gradient(90deg,rgba(0,0,0,.92),rgba(0,0,0,.25)),
-linear-gradient(0deg,#061b18,transparent 65%);
-display:flex;flex-direction:column;justify-content:space-between;
-padding:25px 20px;
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #06101c;
+  color: white;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
 }
-header{display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:24px;font-weight:900;color:#43ed83}
-.edition{font-size:11px;color:#ddd}
-.content{max-width:430px}
-h1{font-size:38px;line-height:1.05;margin:0 0 10px}
-.subtitle{color:#b9d8c7}
-.buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:25px}
-button{
-border:1px solid #ffffff55;border-radius:8px;
-background:#102d27;color:white;padding:17px 8px;
-font-size:15px;font-weight:bold
+
+#menuScreen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #06101c;
 }
-button.main{background:#20c96b;color:#061b18;border:0}
-button:active{transform:scale(.97)}
-footer{text-align:center;color:#a8b9b0;font-size:11px}
-#gameScreen{display:none;position:fixed;inset:0;z-index:6}
-#gameScreen button{position:absolute;top:15px;left:15px}
-@media(max-width:400px){h1{font-size:31px}}
+
+.menu-frame {
+  position: relative;
+  width: min(100vw, 150vh);
+  aspect-ratio: 3 / 2;
+}
+
+.menu-frame img {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.hotspot {
+  position: absolute;
+  border: 1px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  padding: 0;
+}
+
+.hotspot:focus-visible {
+  border: 2px solid #55ff83;
+  outline: none;
+}
+
+#gameScreen {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: #071b16;
+}
+
+#gameCanvas {
+  width: 100%;
+  height: 100%;
+}
+
+.back {
+  position: absolute;
+  z-index: 5;
+  top: 15px;
+  left: 15px;
+  background: #20c96b;
+  color: #06101c;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-weight: bold;
+}
+
+#notice {
+  position: fixed;
+  display: none;
+  z-index: 20;
+  inset: 0;
+  background: #000b;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.notice-box {
+  background: #102b39;
+  border: 2px solid #31df83;
+  border-radius: 14px;
+  padding: 25px;
+  text-align: center;
+  width: min(340px, 100%);
+}
+
+.notice-box button {
+  background: #27d477;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 25px;
+  font-weight: bold;
+}
 </style>
 </head>
+
 <body>
-<div id="game"></div>
 
-<div class="menu" id="menu">
-<header>
-<div class="logo">FOOTBALL 2027 PRO</div>
-<div class="edition">ÉDITION 2027</div>
-</header>
+<!-- MENU PRINCIPAL -->
+<div id="menuScreen">
+  <div class="menu-frame">
 
-<div class="content">
-<p class="subtitle">LE FOOTBALL EST ENTRE TES MAINS</p>
-<h1>DEVENEZ<br>UNE LÉGENDE.</h1>
-<p class="subtitle">Construis ton équipe et entre sur le terrain.</p>
+    <img src="menu.png" alt="Menu Football 2027 Pro">
 
-<div class="buttons">
-<button class="main" onclick="startGame()">▶ JOUER</button>
-<button onclick="comingSoon('Mon équipe')">👥 MON ÉQUIPE</button>
-<button onclick="comingSoon('Carrière')">🏆 CARRIÈRE</button>
-<button onclick="comingSoon('Tournois')">🥇 TOURNOIS</button>
-<button onclick="comingSoon('Événements')">🌍 ÉVÉNEMENTS</button>
-<button onclick="comingSoon('Paramètres')">⚙ PARAMÈTRES</button>
+    <!-- Carrière -->
+    <button class="hotspot"
+      style="left:31%;top:10%;width:41%;height:31%"
+      aria-label="Carrière"
+      onclick="openSection('Carrière')"></button>
+
+    <!-- Scénario -->
+    <button class="hotspot"
+      style="left:73%;top:10%;width:25%;height:31%"
+      aria-label="Scénario"
+      onclick="openSection('Scénario')"></button>
+
+    <!-- Dream League Live -->
+    <button class="hotspot"
+      style="left:31%;top:42%;width:41%;height:27%"
+      aria-label="Dream League Live"
+      onclick="openSection('Dream League Live')"></button>
+
+    <!-- Exhibition -->
+    <button class="hotspot"
+      style="left:73%;top:42%;width:25%;height:27%"
+      aria-label="Exhibition"
+      onclick="startGame()"></button>
+
+    <!-- Mon équipe -->
+    <button class="hotspot"
+      style="left:27%;top:70%;width:22%;height:19%"
+      aria-label="Mon équipe"
+      onclick="openSection('Mon équipe')"></button>
+
+    <!-- Transferts -->
+    <button class="hotspot"
+      style="left:49%;top:70%;width:23%;height:19%"
+      aria-label="Transferts"
+      onclick="openSection('Transferts')"></button>
+
+    <!-- Mon club -->
+    <button class="hotspot"
+      style="left:73%;top:70%;width:25%;height:19%"
+      aria-label="Mon club"
+      onclick="openSection('Mon club')"></button>
+
+    <!-- Navigation du bas -->
+    <button class="hotspot"
+      style="left:0;top:90%;width:19%;height:10%"
+      aria-label="Accueil"
+      onclick="openSection('Accueil')"></button>
+
+    <button class="hotspot"
+      style="left:19%;top:90%;width:19%;height:10%"
+      aria-label="Boutique"
+      onclick="openSection('Boutique')"></button>
+
+    <button class="hotspot"
+      style="left:38%;top:90%;width:19%;height:10%"
+      aria-label="Mon club"
+      onclick="openSection('Mon club')"></button>
+
+    <button class="hotspot"
+      style="left:57%;top:90%;width:20%;height:10%"
+      aria-label="Classements"
+      onclick="openSection('Classements')"></button>
+
+    <button class="hotspot"
+      style="left:77%;top:90%;width:23%;height:10%"
+      aria-label="Paramètres"
+      onclick="openSection('Paramètres')"></button>
+
+    <!-- Icônes du haut -->
+    <button class="hotspot"
+      style="left:0;top:0;width:6%;height:9%"
+      aria-label="Paramètres"
+      onclick="openSection('Paramètres')"></button>
+
+    <button class="hotspot"
+      style="left:6%;top:0;width:6%;height:9%"
+      aria-label="Messages"
+      onclick="openSection('Messages')"></button>
+
+  </div>
 </div>
-</div>
 
-<footer>FOOTBALL 2027 PRO • VERSION DE DÉVELOPPEMENT</footer>
-</div>
-
+<!-- ÉCRAN DU MATCH -->
 <div id="gameScreen">
-<button onclick="backToMenu()">← MENU</button>
+  <button class="back" onclick="backToMenu()">← MENU</button>
+  <div id="gameCanvas"></div>
+</div>
+
+<!-- FENÊTRE DES RUBRIQUES -->
+<div id="notice">
+  <div class="notice-box">
+    <h2 id="noticeTitle">Football 2027 Pro</h2>
+    <p id="noticeText">Cette rubrique sera bientôt disponible.</p>
+    <button onclick="closeNotice()">CONTINUER</button>
+  </div>
 </div>
 
 <script type="module">
 import * as THREE from
 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
 
-const scene=new THREE.Scene();
-scene.background=new THREE.Color(0x5685a0);
-const camera=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,.1,200);
-camera.position.set(0,15,19);
-camera.lookAt(0,0,0);
-const renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-document.getElementById('game').appendChild(renderer.domElement);
+const menuScreen = document.getElementById('menuScreen');
+const gameScreen = document.getElementById('gameScreen');
+const notice = document.getElementById('notice');
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x456b36,2));
-const sun=new THREE.DirectionalLight(0xffffff,2);
-sun.position.set(5,15,8);scene.add(sun);
-
-const grass=new THREE.Mesh(
-new THREE.PlaneGeometry(18,28),
-new THREE.MeshStandardMaterial({color:0x168b38}));
-grass.rotation.x=-Math.PI/2;scene.add(grass);
-
-function line(x1,z1,x2,z2){
-const g=new THREE.BufferGeometry().setFromPoints([
-new THREE.Vector3(x1,.025,z1),new THREE.Vector3(x2,.025,z2)]);
-scene.add(new THREE.Line(g,new THREE.LineBasicMaterial({color:0xffffff})));
-}
-line(-9,-14,9,-14);line(9,-14,9,14);
-line(9,14,-9,14);line(-9,14,-9,-14);
-line(-9,0,9,0);
-
-const circle=new THREE.Mesh(new THREE.RingGeometry(2.4,2.46,64),
-new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}));
-circle.rotation.x=-Math.PI/2;circle.position.y=.03;scene.add(circle);
-
-const ball=new THREE.Mesh(new THREE.SphereGeometry(.35,24,24),
-new THREE.MeshStandardMaterial({color:0xffffff}));
-ball.position.set(0,.35,2);scene.add(ball);
-
-const player=new THREE.Group();
-const body=new THREE.Mesh(new THREE.CylinderGeometry(.35,.4,1.2,16),
-new THREE.MeshStandardMaterial({color:0x1555dd}));
-body.position.y=1;player.add(body);
-const head=new THREE.Mesh(new THREE.SphereGeometry(.28,16,16),
-new THREE.MeshStandardMaterial({color:0xffc58b}));
-head.position.y=1.8;player.add(head);
-player.position.set(0,0,5);scene.add(player);
-
-window.startGame=()=>{
-document.getElementById('menu').style.display='none';
-document.getElementById('gameScreen').style.display='block';
+window.openSection = function(name) {
+  document.getElementById('noticeTitle').textContent = name;
+  document.getElementById('noticeText').textContent =
+    name + ' : cette fonction sera développée dans une prochaine version.';
+  notice.style.display = 'flex';
 };
-window.backToMenu=()=>{
-document.getElementById('menu').style.display='flex';
-document.getElementById('gameScreen').style.display='none';
+
+window.closeNotice = function() {
+  notice.style.display = 'none';
 };
-window.comingSoon=(name)=>alert(name+' : bientôt disponible !');
 
-function animate(){
-requestAnimationFrame(animate);
-renderer.render(scene,camera);
-}
-animate();
+// SCÈNE 3D
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x75a9d0);
 
-addEventListener('resize',()=>{
-camera.aspect=innerWidth/innerHeight;
-camera.updateProjectionMatrix();
-renderer.setSize(innerWidth,innerHeight);
+const camera = new THREE.PerspectiveCamera(
+  55, innerWidth / innerHeight, 0.1, 200
+);
+camera.position.set(0, 15, 19);
+camera.lookAt(0, 0, 0);
+
+const renderer = new THREE.WebGLRenderer({
+  antialias: true
 });
-.menu {
-  position: fixed;
-  inset: 0;
-  padding: 0;
-  background: #06101c url("menu.png") center center / contain no-repeat;
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+
+document.getElementById('gameCanvas')
+  .appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(
+  0xffffff, 0x456b36, 2
+));
+
+const sun = new THREE.DirectionalLight(0xffffff, 2);
+sun.position.set(5, 15, 8);
+scene.add(sun);
+
+// TERRAIN
+const grass = new THREE.Mesh(
+  new THREE.PlaneGeometry(18, 28),
+  new THREE.MeshStandardMaterial({ color: 0x168b38 })
+);
+grass.rotation.x = -Math.PI / 2;
+scene.add(grass);
+
+// LIGNES DU TERRAIN
+function addLine(x1, z1, x2, z2) {
+  const points = [
+    new THREE.Vector3(x1, 0.03, z1),
+    new THREE.Vector3(x2, 0.03, z2)
+  ];
+
+  const geometry =
+    new THREE.BufferGeometry().setFromPoints(points);
+
+  const line = new THREE.Line(
+    geometry,
+    new THREE.LineBasicMaterial({ color: 0xffffff })
+  );
+
+  scene.add(line);
 }
 
-.menu header,
-.menu .content,
-.menu footer {
-  display: none;
-                                        }</script>
+addLine(-9,-14,9,-14);
+addLine(9,-14,9,14);
+addLine(9,14,-9,14);
+addLine(-9,14,-9,-14);
+addLine(-9,0,9,0);
+
+// CERCLE CENTRAL
+const circle = new THREE.Mesh(
+  new THREE.RingGeometry(2.4, 2.46, 64),
+  new THREE.MeshBasicMaterial({
+    color: 0xffffff,
+    side: THREE.DoubleSide
+  })
+);
+
+circle.rotation.x = -Math.PI / 2;
+circle.position.y = 0.04;
+scene.add(circle);
+
+// BALLON
+const ball = new THREE.Mesh(
+  new THREE.SphereGeometry(0.35, 24, 24),
+  new THREE.MeshStandardMaterial({ color: 0xffffff })
+);
+
+ball.position.set(0, 0.35, 2);
+scene.add(ball);
+
+// JOUEUR
+const player = new THREE.Group();
+
+const body = new THREE.Mesh(
+  new THREE.CylinderGeometry(0.35, 0.4, 1.2, 16),
+  new THREE.MeshStandardMaterial({ color: 0x1555dd })
+);
+
+body.position.y = 1;
+player.add(body);
+
+const head = new THREE.Mesh(
+  new THREE.SphereGeometry(0.28, 16, 16),
+  new THREE.MeshStandardMaterial({ color: 0xffc58b })
+);
+
+head.position.y = 1.8;
+player.add(head);
+
+player.position.set(0, 0, 5);
+scene.add(player);
+
+// AFFICHER LE MATCH
+window.startGame = function() {
+  menuScreen.style.display = 'none';
+  gameScreen.style.display = 'block';
+  resize();
+};
+
+// RETOUR AU MENU
+window.backToMenu = function() {
+  gameScreen.style.display = 'none';
+  menuScreen.style.display = 'flex';
+};
+
+function resize() {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+}
+
+window.addEventListener('resize', resize);
+
+function animate() {
+  requestAnimationFrame(animate);
+  ball.rotation.x += 0.01;
+  renderer.render(scene, camera);
+}
+
+animate();
+</script>
+
 </body>
 </html>
