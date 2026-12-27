@@ -7,6 +7,71 @@
 <title>FOOTBALL 2027 PRO</title>
 
 <style>
+ #transfers{
+ background:#081426;
+ padding:12px;
+}
+
+.transfer-header{
+ background:linear-gradient(120deg,#173b60,#071321);
+ border:1px solid #d5a72c;
+ border-radius:12px;
+ padding:15px;
+ text-align:center;
+}
+
+.transfer-grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:10px;
+ margin-top:15px;
+}
+
+.transfer-card{
+ background:linear-gradient(145deg,#176ca8,#10223b);
+ border:2px solid #65caff;
+ border-radius:12px;
+ padding:10px 5px;
+ text-align:center;
+}
+
+.transfer-rating{
+ color:#ffe45b;
+ font-size:25px;
+ font-weight:bold;
+}
+
+.transfer-card h3{
+ margin:7px 0;
+ font-size:14px;
+}
+
+.transfer-card p{
+ font-size:12px;
+}
+
+.transfer-card button{
+ width:100%;
+ padding:8px 3px;
+ font-size:11px;
+}
+
+.transfer-actions{
+ display:flex;
+ gap:8px;
+ flex-wrap:wrap;
+ margin-top:12px;
+}
+
+.transfer-actions button{
+ flex:1;
+}
+
+@media(max-width:500px){
+ .transfer-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+}
  function selectPlayer(name){
  alert("Joueur sélectionné : "+name);
 }
@@ -14,6 +79,12 @@
 function changeFormation(){
  alert("Formation actuelle : 4-4-2");
 }
+ function recruitPlayer(name){
+ alert(
+  name+" est disponible sur le marché. "+
+  "Le système de recrutement sera activé dans la prochaine étape."
+ );
+  }
  /* ÉCRAN GESTION ÉQUIPE */
 
 #team{
@@ -768,13 +839,70 @@ h1,h2{
 
 <section id="transfers" class="screen">
 
- <h1>TRANSFERTS</h1>
-
- <div class="panel">
-  Le marché des transferts sera développé prochainement.
+ <div class="transfer-header">
+  <h1>MARCHÉ DES TRANSFERTS</h1>
+  <p>Découvre les joueurs disponibles</p>
+  <p>🪙 PIÈCES : 0 | 💎 DIAMANTS : 0</p>
  </div>
 
- <button onclick="show('menu')">RETOUR</button>
+ <h2>JOUEURS DISPONIBLES</h2>
+
+ <div class="transfer-grid">
+
+  <div class="transfer-card">
+   <div class="transfer-rating">87</div>
+   <h3>ONANA</h3>
+   <p>Milieu | 26 ans</p>
+   <p>Valeur : 5 000 pièces</p>
+   <button onclick="recruitPlayer('ONANA')">RECRUTER</button>
+  </div>
+
+  <div class="transfer-card">
+   <div class="transfer-rating">85</div>
+   <h3>GABRIEL</h3>
+   <p>Défenseur | 25 ans</p>
+   <p>Valeur : 4 500 pièces</p>
+   <button onclick="recruitPlayer('GABRIEL')">RECRUTER</button>
+  </div>
+
+  <div class="transfer-card">
+   <div class="transfer-rating">82</div>
+   <h3>WILLIAMS</h3>
+   <p>Attaquant | 24 ans</p>
+   <p>Valeur : 4 000 pièces</p>
+   <button onclick="recruitPlayer('WILLIAMS')">RECRUTER</button>
+  </div>
+
+  <div class="transfer-card">
+   <div class="transfer-rating">79</div>
+   <h3>RODRIGUEZ</h3>
+   <p>Milieu | 23 ans</p>
+   <p>Valeur : 3 000 pièces</p>
+   <button onclick="recruitPlayer('RODRIGUEZ')">RECRUTER</button>
+  </div>
+
+  <div class="transfer-card">
+   <div class="transfer-rating">78</div>
+   <h3>DAVIES</h3>
+   <p>Défenseur | 24 ans</p>
+   <p>Valeur : 2 800 pièces</p>
+   <button onclick="recruitPlayer('DAVIES')">RECRUTER</button>
+  </div>
+
+  <div class="transfer-card">
+   <div class="transfer-rating">76</div>
+   <h3>SANTOS</h3>
+   <p>Attaquant | 22 ans</p>
+   <p>Valeur : 2 500 pièces</p>
+   <button onclick="recruitPlayer('SANTOS')">RECRUTER</button>
+  </div>
+
+ </div>
+
+ <div class="transfer-actions">
+  <button onclick="show('team')">MON ÉQUIPE</button>
+  <button onclick="show('menu')">RETOUR MENU</button>
+ </div>
 
 </section>
 
