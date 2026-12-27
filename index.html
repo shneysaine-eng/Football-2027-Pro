@@ -7,6 +7,17 @@
 <title>FOOTBALL 2027 PRO</title>
 
 <style>
+ function finishMatch(){
+
+ matchActive=false;
+ clearInterval(clockTimer);
+
+ refreshTransferMarket();
+
+ alert("Match terminé ! Le marché des transferts a été actualisé.");
+
+ show("transfers");
+ }
  #transfers{
  background:#081426;
  padding:12px;
@@ -836,7 +847,9 @@ h1,h2{
 </section>
 
 <!-- TRANSFERTS -->
-
+<button onclick="refreshTransferMarket()">
+ ACTUALISER LE MARCHÉ
+</button>
 <section id="transfers" class="screen">
 
  <div class="transfer-header">
@@ -847,7 +860,7 @@ h1,h2{
 
  <h2>JOUEURS DISPONIBLES</h2>
 
- <div class="transfer-grid">
+<div class="transfer-grid" id="transferGrid"></div>
 
   <div class="transfer-card">
    <div class="transfer-rating">87</div>
@@ -992,7 +1005,9 @@ let coins=0;
 let diamonds=0;
 
 // MATCH
-
+<button onclick="finishMatch()">
+ TERMINER LE MATCH
+</button>
 let scene,camera,renderer,player,ball;
 
 let seconds=0;
