@@ -69,33 +69,24 @@ button{
 
 /* BOUTONS INVISIBLES SUR L'IMAGE */
 
-.hotspots{
+.menu-hotspots{
  position:absolute;
  inset:0;
- z-index:10;
+ z-index:20;
  pointer-events:none;
 }
 
-.hotspots button{
+.menu-hotspot{
  position:absolute;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:2px;
+ border:0;
+ background:transparent;
+ padding:0;
  margin:0;
- min-width:0;
- min-height:0;
- width:auto;
- height:auto;
- border:2px dashed white;
- border-radius:7px;
- background:rgba(255,210,40,.35);
- color:white;
- font-size:clamp(8px,1.5vw,13px);
- font-weight:bold;
- opacity:1;
+ opacity:0;
  pointer-events:auto;
-}
+ cursor:pointer;
+ border-radius:8px;
+ }
 /* AUTRES ÉCRANS */
 
 .topbar{
@@ -265,37 +256,47 @@ h1,h2{
    🪙 0 &nbsp; 💎 0
   </div>
 
-   <div class="hotspots">
+   <div class="menu-hotspots">
 
- <button style="left:2%;top:21.5%;width:39%;height:26%;"
- onclick="show('career')">CARRIÈRE</button>
+ <button class="menu-hotspot"
+ style="left:2%;top:21.5%;width:39%;height:25%;"
+ onclick="show('career')"></button>
 
- <button style="left:42%;top:21.5%;width:26%;height:26%;"
- onclick="startMatch()">MATCH</button>
+ <button class="menu-hotspot"
+ style="left:42%;top:21.5%;width:26%;height:25%;"
+ onclick="startMatch()"></button>
 
- <button style="left:69.5%;top:21.5%;width:28.5%;height:26%;"
- onclick="show('events')">ÉVÉNEMENTS</button>
+ <button class="menu-hotspot"
+ style="left:69.5%;top:21.5%;width:28.5%;height:25%;"
+ onclick="show('events')"></button>
 
- <button style="left:2%;top:48.5%;width:39%;height:26%;"
- onclick="show('live')">FOOTBALL LIVE</button>
+ <button class="menu-hotspot"
+ style="left:2%;top:48.5%;width:39%;height:26%;"
+ onclick="show('live')"></button>
 
- <button style="left:42%;top:48.5%;width:26%;height:26%;"
- onclick="show('dream')">CLUB DE RÊVE</button>
+ <button class="menu-hotspot"
+ style="left:42%;top:48.5%;width:26%;height:26%;"
+ onclick="show('dream')"></button>
 
- <button style="left:69.5%;top:48.5%;width:28.5%;height:26%;"
- onclick="show('clans')">CLANS</button>
+ <button class="menu-hotspot"
+ style="left:69.5%;top:48.5%;width:28.5%;height:26%;"
+ onclick="show('clans')"></button>
 
- <button style="left:2%;top:75.8%;width:20%;height:20%;"
- onclick="show('challenges')">DÉFIS</button>
+ <button class="menu-hotspot"
+ style="left:2%;top:75.5%;width:20%;height:20%;"
+ onclick="show('challenges')"></button>
 
- <button style="left:23%;top:75.8%;width:20%;height:20%;"
- onclick="show('team')">ÉQUIPE</button>
+ <button class="menu-hotspot"
+ style="left:23%;top:75.5%;width:20%;height:20%;"
+ onclick="show('team')"></button>
 
- <button style="left:43.8%;top:75.8%;width:24.6%;height:20%;"
- onclick="show('transfers')">TRANSFERTS</button>
+ <button class="menu-hotspot"
+ style="left:44%;top:75.5%;width:24%;height:20%;"
+ onclick="show('transfers')"></button>
 
- <button style="left:69.5%;top:75.8%;width:28.5%;height:20%;"
- onclick="show('myclub')">MON CLUB</button>
+ <button class="menu-hotspot"
+ style="left:69.5%;top:75.5%;width:28.5%;height:20%;"
+ onclick="show('myclub')"></button>
 
    </div>
 
