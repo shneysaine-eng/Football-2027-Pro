@@ -7,6 +7,60 @@
 <title>FOOTBALL 2027 PRO</title>
 
 <style>
+ #menu {
+  padding: 0;
+  background: #06101e;
+}
+
+.menu-art {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.menu-art img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.wallet-overlay {
+  position: absolute;
+  top: 2%;
+  right: 2%;
+  color: white;
+  background: #101d30;
+  border: 1px solid #d5a72c;
+  border-radius: 8px;
+  padding: 7px;
+  font-weight: bold;
+  z-index: 5;
+}
+
+.hotspots {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(4, 1fr);
+  padding: 25% 3% 3%;
+  gap: 5px;
+}
+
+.hotspots button {
+  opacity: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.hotspots button:focus-visible {
+  opacity: .25;
+  outline: 2px solid gold;
+}
 *{box-sizing:border-box}
 body{
  margin:0;
@@ -118,107 +172,33 @@ h1,h2{color:#f5c94d;text-align:center}
 <body>
 
 <!-- MENU PRINCIPAL -->
+
 <section id="menu" class="screen">
 
- <div class="topbar">
-  <button onclick="show('settings')">⚙️</button>
-  <button onclick="show('rewards')">🎁</button>
-  <button onclick="show('rewards')">✉️</button>
+  <div class="menu-art">
 
-  <div class="wallet">
-   🪙 <span id="coins">976</span>
-   💎 <span id="diamonds">27</span>
-  </div>
- </div>
+    <img src="menu.png" alt="Menu Football 2027 Pro">
 
- <div class="logo">FOOTBALL 2027 PRO</div>
+    <div class="wallet-overlay">
+      🪙 0 &nbsp; 💎 0
+    </div>
 
- <div class="profile">
-  🦁 ROYAL LIONS FC
-  <div style="color:#ffd43b">★★★★★</div>
-  NIVEAU 1
- </div>
+    <div class="hotspots">
+      <button aria-label="Carrière" onclick="show('career')"></button>
+      <button aria-label="Prochain match" onclick="startMatch()"></button>
+      <button aria-label="Événements" onclick="show('events')"></button>
+      <button aria-label="Football Live" onclick="show('live')"></button>
+      <button aria-label="Club de rêve" onclick="show('dream')"></button>
+      <button aria-label="Clans" onclick="show('clans')"></button>
+      <button aria-label="Défis" onclick="show('challenges')"></button>
+      <button aria-label="Équipe" onclick="show('team')"></button>
+      <button aria-label="Transferts" onclick="show('transfers')"></button>
+      <button aria-label="Mon club" onclick="show('myclub')"></button>
+    </div>
 
- <div class="grid" style="margin-top:12px">
-
-  <div class="tile red" onclick="show('career')">
-   <h3>MODE CARRIÈRE</h3>
-   <strong>🦁 ROYAL LIONS FC</strong>
-   <p>Dirigez votre club et remportez le championnat.</p>
   </div>
 
-  <div class="tile gold" onclick="startMatch()">
-   <h3>PROCHAIN MATCH</h3>
-   <strong>🦁 VS ⚽</strong>
-   <p>JOUER MAINTENANT</p>
-  </div>
-
-  <div class="tile blue" onclick="show('events')">
-   <h3>ÉVÉNEMENTS</h3>
-   <strong>🏆</strong>
-   <p>Récompenses et compétitions.</p>
-  </div>
-
-  <div class="tile blue" onclick="show('live')">
-   <h3>FOOTBALL LIVE</h3>
-   <strong>⚽ LIVE</strong>
-   <p>Défis et matchs en direct. Prototype.</p>
-  </div>
-
-  <div class="tile green" onclick="show('dream')">
-   <h3>CLUB DE RÊVE</h3>
-   <strong>🪙 500</strong>
-   <p>Découvre les avantages du club.</p>
-  </div>
-
-  <div class="tile purple" onclick="show('clans')">
-   <h3>CLANS</h3>
-   <strong>🛡️</strong>
-   <p>Rejoins un clan. Prototype.</p>
-  </div>
-
-  <div class="tile" onclick="show('challenges')">
-   <h3>DÉFIS</h3>
-   <strong>📋</strong>
-   <p>Défis quotidiens et saisonniers.</p>
-  </div>
-
-  <div class="tile" onclick="show('team')">
-   <h3>ÉQUIPE</h3>
-   <strong>👕</strong>
-   <p>Consulte ton équipe.</p>
-  </div>
-
-  <div class="tile" onclick="show('transfers')">
-   <h3>TRANSFERTS</h3>
-   <strong>🔄</strong>
-   <p>Améliore ton équipe.</p>
-  </div>
-
-  <div class="tile gold" onclick="show('myclub')">
-   <h3>MON CLUB</h3>
-   <strong>🏟️</strong>
-   <p>Stade, entraînement et améliorations.</p>
-  </div>
-
-  <div class="tile" onclick="show('championship')">
-   <h3>CHAMPIONNAT</h3>
-   <strong>🏆 21 CLUBS</strong>
-   <p>Voir les équipes participantes.</p>
-  </div>
-
- </div>
-
- <nav class="bottom">
-  <button onclick="show('menu')">🏠<br>ACCUEIL</button>
-  <button onclick="show('shop')">🛒<br>BOUTIQUE</button>
-  <button onclick="show('team')">👥<br>ÉQUIPE</button>
-  <button onclick="show('transfers')">🔄<br>TRANSFERTS</button>
-  <button onclick="show('clans')">🛡️<br>CLAN</button>
-  <button onclick="show('settings')">⚙️<br>PARAMÈTRES</button>
- </nav>
 </section>
-
 <!-- CARRIÈRE -->
 <section id="career" class="screen">
  <h1>MODE CARRIÈRE</h1>
@@ -332,8 +312,8 @@ h1,h2{color:#f5c94d;text-align:center}
 <section id="rewards" class="screen">
  <h1>RÉCOMPENSES</h1>
  <div class="panel">
-  🪙 +100 pièces après chaque match terminé.<br><br>
-  💎 +5 diamants après chaque match terminé.
+  🪙 +50 pièces après chaque match terminé.<br><br>
+  💎 +1 diamants après chaque match terminé.
  </div>
  <button onclick="show('menu')">RETOUR</button>
 </section>
@@ -373,8 +353,8 @@ document.getElementById("teams").innerHTML=teams.map((t,i)=>
 ).join("");
 
 // PORTEFEUILLE
-let coins=Number(localStorage.getItem("coins") ?? 976);
-let diamonds=Number(localStorage.getItem("diamonds") ?? 27);
+let coins = 0;
+let diamonds = 0;
 
 function updateWallet(){
  document.getElementById("coins").textContent=coins;
