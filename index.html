@@ -2,26 +2,31 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Football 2027 Pro</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#071b12;color:white;font-family:Arial}
-button{padding:14px;border:0;border-radius:9px;background:#e8b323;color:#111;font-weight:bold;margin:5px}
-.screen{display:none;min-height:100vh;padding:20px;text-align:center}
+button{padding:12px;border:0;border-radius:9px;background:#e8b323;color:#111;font-weight:bold;margin:5px}
+.screen{display:none;min-height:100vh;padding:15px;text-align:center}
 #menu{display:block}
 h1{color:#f4c542}
 .team{background:#153d2b;padding:14px;margin:8px;border-radius:10px}
+#game{height:65vh;min-height:350px;background:#176b35;position:relative;overflow:hidden}
+#game canvas{display:block;width:100%;height:100%}
+#controls{display:flex;justify-content:space-around;align-items:center;position:absolute;bottom:15px;left:0;width:100%;pointer-events:none}
+#controls button{pointer-events:auto;width:65px;height:55px;font-size:20px;opacity:.9}
 </style>
 </head>
 <body>
 
 <section id="menu" class="screen">
 <h1>FOOTBALL 2027 PRO</h1>
-<img src="menu.png" style="width:100%;max-width:600px" alt="Menu Football 2027 Pro">
+<img src="menu.png" style="width:100%;max-width:600px" alt="Menu">
+<br>
 <button onclick="show('career')">MODE CARRIÈRE</button>
 <button onclick="show('championship')">CHAMPIONNAT</button>
-<button onclick="show('match')">MATCH 3D</button>
+<button onclick="startMatch()">MATCH 3D</button>
 </section>
 
 <section id="career" class="screen">
@@ -40,18 +45,18 @@ h1{color:#f4c542}
 
 <section id="match" class="screen">
 <h1>MATCH 3D</h1>
-<div id="game" style="height:350px;background:#176b35;border-radius:12px">
-<p>Terrain de football – prototype</p>
+<div id="game">
+<div id="controls">
+<button id="left">◀</button>
+<button id="up">▲</button>
+<button id="down">▼</button>
+<button id="right">▶</button>
 </div>
-<button onclick="show('menu')">RETOUR</button>
+</div>
+<button onclick="show('menu')">QUITTER LE MATCH</button>
 </section>
 
 <script>
-function show(id){
-document.querySelectorAll('.screen').forEach(s=>s.style.display='none');
-document.getElementById(id).style.display='block';
-}
-
 const teams=[
 "Royal Lions FC","Paris Royal FC","London City",
 "Madrid Stars","Barcelona United","Munich Giants",
@@ -62,12 +67,117 @@ const teams=[
 "Tokyo FC","New York Stars","São Paulo FC"
 ];
 
-document.getElementById("teams").innerHTML=
-teams.map((team,i)=>`
-<div class="team">
-<strong>${i+1}. ${team}</strong>
-</div>`).join("");
+document.getElementById("teams").innerHTML=teams.map((t,i)=>
+`<div class="team">${i+1}. ${t}</div>`).join("");
+
+function show(id){
+document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+document.getElementById(id).style.display="block";
+}
+
+let scene,camera,renderer,player,ball,animation;
+function startMatch(){
+show("match");
+if(!renderer){init3D();}
+}
+
+function init3D(){
+const host=document.getElementById("game");
+scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87ceeb);
+
+camera=new THREE.PerspectiveCamera(60,host.clientWidth/host.clientHeight,.1,1000);
+camera.position.set(0,8,13);
+camera.lookAt(0,0,0);
+
+renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(host.clientWidth,host.clientHeight);
+host.insertBefore(renderer.domElement,host.firstChild);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x335533,2));
+
+const light=new THREE.DirectionalLight(0xffffff,2);
+light.position.set(5,10,5);
+scene.add(light);
+
+const grass=new THREE.Mesh(
+new THREE.PlaneGeometry(18,28),
+new THREE.MeshStandardMaterial({color:0x16823a})
+);
+grass.rotation.x=-Math.PI/2;
+scene.add(grass);
+
+function line(x,z,w,d){
+const m=new THREE.Mesh(
+new THREE.BoxGeometry(w,.025,d),
+new THREE.MeshBasicMaterial({color:0xffffff})
+);
+m.position.set(x,.025,z);
+scene.add(m);
+}
+line(0,-14,18,.12);
+line(0,14,18,.12);
+line(-9,0,.12,28);
+line(9,0,.12,28);
+line(0,0,18,.08);
+
+const circle=new THREE.Mesh(
+new THREE.RingGeometry(2.9,3,.04,80),
+new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
+);
+circle.rotation.x=-Math.PI/2;
+circle.position.y=.04;
+scene.add(circle);
+
+player=new THREE.Mesh(
+new THREE.CapsuleGeometry(.45,.8,4,8),
+new THREE.MeshStandardMaterial({color:0x173cff})
+);
+player.position.set(0,.9,7);
+scene.add(player);
+
+ball=new THREE.Mesh(
+new THREE.SphereGeometry(.25,24,24),
+new THREE.MeshStandardMaterial({color:0xffffff})
+);
+ball.position.set(0,.25,5.8);
+scene.add(ball);
+
+animate();
+}
+
+function animate(){
+animation=requestAnimationFrame(animate);
+if(renderer)renderer.render(scene,camera);
+}
+
+const moves={
+left:[-0.12,0],right:[0.12,0],
+up:[0,-0.12],down:[0,0.12]
+};
+
+Object.keys(moves).forEach(id=>{
+const btn=document.getElementById(id);
+let timer;
+btn.addEventListener("pointerdown",e=>{
+e.preventDefault();
+const move=()=>{
+if(player){
+player.position.x+=moves[id][0];
+player.position.z+=moves[id][1];
+player.position.x=Math.max(-8,Math.min(8,player.position.x));
+player.position.z=Math.max(-13,Math.min(13,player.position.z));
+}
+};
+move();
+timer=setInterval(move,50);
+});
+["pointerup","pointerleave","pointercancel"].forEach(event=>{
+btn.addEventListener(event,()=>clearInterval(timer));
+});
+});
 </script>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </body>
 </html>
