@@ -7,6 +7,175 @@
 <title>FOOTBALL 2027 PRO</title>
 
 <style>
+ /* ÉCRAN GESTION ÉQUIPE */
+
+#team{
+ background:#071321;
+ padding:8px;
+}
+
+.team-header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+ background:#172b43;
+ padding:10px;
+ border-radius:8px;
+}
+
+.team-layout{
+ display:grid;
+ grid-template-columns:190px 1fr 220px;
+ gap:10px;
+ margin-top:12px;
+}
+
+.team-sidebar{
+ background:#243d59;
+ border-radius:10px;
+ padding:8px;
+}
+
+.team-sidebar button{
+ width:100%;
+ margin-bottom:9px;
+ background:#314d6c;
+ color:white;
+ border:1px solid #7191ad;
+}
+
+.team-pitch{
+ position:relative;
+ min-height:570px;
+ border:3px solid white;
+ border-radius:12px;
+ overflow:hidden;
+ background:
+ repeating-linear-gradient(
+  0deg,
+  #087c32 0px,
+  #087c32 65px,
+  #11953c 65px,
+  #11953c 130px
+ );
+}
+
+.team-pitch:before{
+ content:"";
+ position:absolute;
+ inset:0;
+ border:2px solid white;
+ margin:10px;
+ pointer-events:none;
+}
+
+.pitch-center{
+ position:absolute;
+ left:50%;
+ top:50%;
+ width:120px;
+ height:120px;
+ border:2px solid white;
+ border-radius:50%;
+ transform:translate(-50%,-50%);
+}
+
+.pitch-line{
+ position:absolute;
+ top:50%;
+ width:100%;
+ border-top:2px solid white;
+}
+
+.player-card{
+ position:absolute;
+ transform:translate(-50%,-50%);
+ width:78px;
+ min-height:92px;
+ padding:5px;
+ border:2px solid #61caff;
+ border-radius:12px;
+ background:linear-gradient(#54caff,#0875c4);
+ color:white;
+ text-align:center;
+ font-size:11px;
+ box-shadow:0 3px 8px #001;
+ cursor:pointer;
+}
+
+.player-card strong{
+ display:block;
+ font-size:12px;
+}
+
+.player-card .rating{
+ font-size:17px;
+ font-weight:bold;
+ color:#ffe45c;
+}
+
+.substitutes{
+ background:#c5d0e0;
+ color:#102039;
+ border-radius:10px;
+ padding:10px;
+}
+
+.substitutes h2{
+ color:#102039;
+}
+
+.sub-grid{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+}
+
+.sub-card{
+ background:linear-gradient(#65d4ff,#1975c5);
+ border:2px solid white;
+ border-radius:10px;
+ color:white;
+ text-align:center;
+ padding:8px 3px;
+ font-size:11px;
+ cursor:pointer;
+}
+
+.sub-card strong{
+ display:block;
+ margin-top:5px;
+}
+
+.team-footer{
+ margin-top:10px;
+ display:flex;
+ flex-wrap:wrap;
+ gap:8px;
+}
+
+.team-footer button{
+ flex:1;
+}
+
+@media(max-width:700px){
+ .team-layout{
+  grid-template-columns:1fr;
+ }
+ .team-pitch{
+  min-height:570px;
+ }
+ .team-sidebar{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:5px;
+ }
+ .team-sidebar button{
+  margin:0;
+ }
+                     }
 *{box-sizing:border-box}
 
 body{
@@ -422,17 +591,167 @@ h1,h2{
 </section>
 
 <!-- ÉQUIPE -->
-
 <section id="team" class="screen">
 
- <h1>MON ÉQUIPE</h1>
-
- <div class="panel">
-  <p>🧤 Gardien : Alex Morgan</p>
-  <p>🛡️ Défense : Daniel Cruz, Marcus Silva</p>
-  <p>⚽ Milieu : David King, Samuel Costa</p>
-  <p>🔥 Attaque : Rafael Santos, Ethan Brown</p>
+ <div class="team-header">
+  <button onclick="show('menu')">🏠 MENU</button>
+  <h2>MON ÉQUIPE</h2>
+  <strong>FORMATION 4-4-2</strong>
  </div>
+
+ <div class="team-layout">
+
+  <div class="team-sidebar">
+   <button onclick="changeFormation()">⚽ FORMATION</button>
+   <button onclick="show('team')">👥 RÉSERVES (1)</button>
+   <button onclick="show('team')">✚ KINÉS</button>
+   <button onclick="show('team')">🏃 ENTRAÎNEUR</button>
+   <button onclick="alert('Gestion de la forme')">❤️ FORME</button>
+   <button onclick="alert('Gestion technique')">🎯 TECHNIQUE</button>
+   <button onclick="alert('Compétences du gardien')">🧤 GARDIEN</button>
+   <button onclick="alert('Compétences spéciales')">⭐ SPÉCIAL</button>
+  </div>
+
+  <div class="team-pitch" id="teamPitch">
+
+   <div class="pitch-line"></div>
+   <div class="pitch-center"></div>
+
+   <div class="player-card" style="left:30%;top:13%">
+    <span class="rating">71</span>
+    <strong>CHORY</strong>
+    BU
+   </div>
+
+   <div class="player-card" style="left:70%;top:13%">
+    <span class="rating">62</span>
+    <strong>KARGBO</strong>
+    AS
+   </div>
+
+   <div class="player-card" style="left:15%;top:39%">
+    <span class="rating">73</span>
+    <strong>WEAH</strong>
+    DD
+   </div>
+
+   <div class="player-card" style="left:38%;top:39%">
+    <span class="rating">71</span>
+    <strong>BELTRÁN</strong>
+    MC
+   </div>
+
+   <div class="player-card" style="left:62%;top:39%">
+    <span class="rating">87</span>
+    <strong>ONANA</strong>
+    MD
+   </div>
+
+   <div class="player-card" style="left:85%;top:39%">
+    <span class="rating">72</span>
+    <strong>WIMMER</strong>
+    MD
+   </div>
+
+   <div class="player-card" style="left:20%;top:70%">
+    <span class="rating">58</span>
+    <strong>KALLEY</strong>
+    DG
+   </div>
+
+   <div class="player-card" style="left:40%;top:70%">
+    <span class="rating">85</span>
+    <strong>GABRIEL</strong>
+    DC
+   </div>
+
+   <div class="player-card" style="left:60%;top:70%">
+    <span class="rating">73</span>
+    <strong>BLANCO</strong>
+    MD
+   </div>
+
+   <div class="player-card" style="left:80%;top:70%">
+    <span class="rating">70</span>
+    <strong>SMOLCIC</strong>
+    DD
+   </div>
+
+   <div class="player-card" style="left:50%;top:91%">
+    <span class="rating">71</span>
+    <strong>KOTARSKI</strong>
+    GB
+   </div>
+
+  </div>
+
+  <div class="substitutes">
+   <h2>REMPLAÇANTS</h2>
+
+   <div class="sub-grid">
+
+    <div class="sub-card" onclick="selectPlayer('BATSHUAYI')">
+     <span class="rating">70</span>
+     <strong>BATSHUAYI</strong>
+     BU
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('SARR')">
+     <span class="rating">71</span>
+     <strong>SARR</strong>
+     DC
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('BUDESCA')">
+     <span class="rating">58</span>
+     <strong>BUDESCA</strong>
+     DD
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('QUANSAH')">
+     <span class="rating">73</span>
+     <strong>QUANSAH</strong>
+     DD
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('CÁSSERES JR.')">
+     <span class="rating">72</span>
+     <strong>CÁSSERES JR.</strong>
+     MC
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('JOHNSON')">
+     <span class="rating">54</span>
+     <strong>JOHNSON</strong>
+     MC
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('VAN ROOIJ')">
+     <span class="rating">71</span>
+     <strong>VAN ROOIJ</strong>
+     DD
+    </div>
+
+    <div class="sub-card" onclick="selectPlayer('ALEMAYEHU')">
+     <span class="rating">56</span>
+     <strong>ALEMAYEHU</strong>
+     MO
+    </div>
+
+   </div>
+
+   <p style="text-align:center">8/8</p>
+  </div>
+
+ </div>
+
+ <div class="team-footer">
+  <button onclick="show('career')">CARRIÈRE</button>
+  <button onclick="startMatch()">JOUER UN MATCH</button>
+  <button onclick="show('menu')">RETOUR</button>
+ </div>
+
+</section>
 
  <button onclick="show('menu')">RETOUR</button>
 
