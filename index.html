@@ -1,494 +1,73 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>FOOTBALL 2027 PRO</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football 2027 Pro</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  background: #06101c;
-  color: white;
-  font-family: Arial, sans-serif;
-  overflow: hidden;
-}
-
-#menuScreen {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #06101c;
-}
-
-.menu-frame {
-  position: relative;
-  width: min(100vw, 150vh);
-  aspect-ratio: 3 / 2;
-}
-
-.menu-frame img {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-.hotspot {
-  position: absolute;
-  border: 1px solid transparent;
-  background: transparent;
-  cursor: pointer;
-  padding: 0;
-}
-
-.hotspot:focus-visible {
-  border: 2px solid #55ff83;
-  outline: none;
-}
-
-#gameScreen {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: #071b16;
-}
-
-#gameCanvas {
-  width: 100%;
-  height: 100%;
-}
-
-.back {
-  position: absolute;
-  z-index: 5;
-  top: 15px;
-  left: 15px;
-  background: #20c96b;
-  color: #06101c;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 20px;
-  font-weight: bold;
-}
-
-#notice {
-  position: fixed;
-  display: none;
-  z-index: 20;
-  inset: 0;
-  background: #000b;
-  align-items: center;
-  justify-content: center;
-  padding: 20px;
-}
-
-.notice-box {
-  background: #102b39;
-  border: 2px solid #31df83;
-  border-radius: 14px;
-  padding: 25px;
-  text-align: center;
-  width: min(340px, 100%);
-}
-
-.notice-box button {
-  background: #27d477;
-  border: 0;
-  border-radius: 8px;
-  padding: 12px 25px;
-  font-weight: bold;
-}
+*{box-sizing:border-box}
+body{margin:0;background:#071b12;color:white;font-family:Arial}
+button{padding:14px;border:0;border-radius:9px;background:#e8b323;color:#111;font-weight:bold;margin:5px}
+.screen{display:none;min-height:100vh;padding:20px;text-align:center}
+#menu{display:block}
+h1{color:#f4c542}
+.team{background:#153d2b;padding:14px;margin:8px;border-radius:10px}
 </style>
 </head>
-
 <body>
 
-<!-- MENU PRINCIPAL -->
-<div id="menuScreen">
-  <div class="menu-frame">
+<section id="menu" class="screen">
+<h1>FOOTBALL 2027 PRO</h1>
+<img src="menu.png" style="width:100%;max-width:600px" alt="Menu Football 2027 Pro">
+<button onclick="show('career')">MODE CARRIÈRE</button>
+<button onclick="show('championship')">CHAMPIONNAT</button>
+<button onclick="show('match')">MATCH 3D</button>
+</section>
 
-    <img src="menu.png" alt="Menu Football 2027 Pro">
+<section id="career" class="screen">
+<h1>MODE CARRIÈRE</h1>
+<h2>Royal Lions FC</h2>
+<p>Bienvenue dans ton club !</p>
+<button onclick="show('championship')">Championnat</button>
+<button onclick="show('menu')">RETOUR</button>
+</section>
 
-    <!-- Carrière -->
-    <button class="hotspot"
-      style="left:31%;top:10%;width:41%;height:31%"
-      aria-label="Carrière"
-      onclick="openCareer()"></button>
+<section id="championship" class="screen">
+<h1>CHAMPIONNAT</h1>
+<div id="teams"></div>
+<button onclick="show('menu')">RETOUR</button>
+</section>
 
-    <!-- Scénario -->
-    <button class="hotspot"
-      style="left:73%;top:10%;width:25%;height:31%"
-      aria-label="Scénario"
-      onclick="openSection('Scénario')"></button>
-
-    <!-- football Live -->
-    <button class="hotspot"
-      style="left:31%;top:42%;width:41%;height:27%"
-      aria-label="football Live"
-      onclick="openSection('footbal Live')"></button>
-
-    <!-- Exhibition -->
-    <button class="hotspot"
-      style="left:73%;top:42%;width:25%;height:27%"
-      aria-label="Exhibition"
-      onclick="startGame()"></button>
-
-    <!-- Mon équipe -->
-    <button class="hotspot"
-      style="left:27%;top:70%;width:22%;height:19%"
-      aria-label="Mon équipe"
-      onclick="openSection('Mon équipe')"></button>
-
-    <!-- Transferts -->
-    <button class="hotspot"
-      style="left:49%;top:70%;width:23%;height:19%"
-      aria-label="Transferts"
-      onclick="openSection('Transferts')"></button>
-
-    <!-- Mon club -->
-    <button class="hotspot"
-      style="left:73%;top:70%;width:25%;height:19%"
-      aria-label="Mon club"
-      onclick="openSection('Mon club')"></button>
-
-    <!-- Navigation du bas -->
-    <button class="hotspot"
-      style="left:0;top:90%;width:19%;height:10%"
-      aria-label="Accueil"
-      onclick="openSection('Accueil')"></button>
-
-    <button class="hotspot"
-      style="left:19%;top:90%;width:19%;height:10%"
-      aria-label="Boutique"
-      onclick="openSection('Boutique')"></button>
-
-    <button class="hotspot"
-      style="left:38%;top:90%;width:19%;height:10%"
-      aria-label="Mon club"
-      onclick="openSection('Mon club')"></button>
-
-    <button class="hotspot"
-      style="left:57%;top:90%;width:20%;height:10%"
-      aria-label="Classements"
-      onclick="openSection('Classements')"></button>
-
-    <button class="hotspot"
-      style="left:77%;top:90%;width:23%;height:10%"
-      aria-label="Paramètres"
-      onclick="openSection('Paramètres')"></button>
-
-    <!-- Icônes du haut -->
-    <button class="hotspot"
-      style="left:0;top:0;width:6%;height:9%"
-      aria-label="Paramètres"
-      onclick="openSection('Paramètres')"></button>
-
-    <button class="hotspot"
-      style="left:6%;top:0;width:6%;height:9%"
-      aria-label="Messages"
-      onclick="openSection('Messages')"></button>
-
-  </div>
+<section id="match" class="screen">
+<h1>MATCH 3D</h1>
+<div id="game" style="height:350px;background:#176b35;border-radius:12px">
+<p>Terrain de football – prototype</p>
 </div>
-
-<!-- ÉCRAN DU MATCH -->
-<div id="gameScreen">
-  <button class="back" onclick="backToMenu()">← MENU</button>
-  <div id="gameCanvas"></div>
-</div>
-
-<!-- FENÊTRE DES RUBRIQUES -->
-<div id="notice">
-  <div class="notice-box">
-    <h2 id="noticeTitle">Football 2027 Pro</h2>
-    <p id="noticeText">Cette rubrique sera bientôt disponible.</p>
-    <button onclick="closeNotice()">CONTINUER</button>
-  </div>
-</div>
-
-<script type="module">
-import * as THREE from
-'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
-
-const menuScreen = document.getElementById('menuScreen');
-const gameScreen = document.getElementById('gameScreen');
-const notice = document.getElementById('notice');
-
-window.openSection = function(name) {
-  document.getElementById('noticeTitle').textContent = name;
-  document.getElementById('noticeText').textContent =
-    name + ' : cette fonction sera développée dans une prochaine version.';
-  notice.style.display = 'flex';
-};
-
-window.closeNotice = function() {
-  notice.style.display = 'none';
-};
-
-// SCÈNE 3D
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x75a9d0);
-
-const camera = new THREE.PerspectiveCamera(
-  55, innerWidth / innerHeight, 0.1, 200
-);
-camera.position.set(0, 15, 19);
-camera.lookAt(0, 0, 0);
-
-const renderer = new THREE.WebGLRenderer({
-  antialias: true
-});
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-
-document.getElementById('gameCanvas')
-  .appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(
-  0xffffff, 0x456b36, 2
-));
-
-const sun = new THREE.DirectionalLight(0xffffff, 2);
-sun.position.set(5, 15, 8);
-scene.add(sun);
-
-// TERRAIN
-const grass = new THREE.Mesh(
-  new THREE.PlaneGeometry(18, 28),
-  new THREE.MeshStandardMaterial({ color: 0x168b38 })
-);
-grass.rotation.x = -Math.PI / 2;
-scene.add(grass);
-
-// LIGNES DU TERRAIN
-function addLine(x1, z1, x2, z2) {
-  const points = [
-    new THREE.Vector3(x1, 0.03, z1),
-    new THREE.Vector3(x2, 0.03, z2)
-  ];
-
-  const geometry =
-    new THREE.BufferGeometry().setFromPoints(points);
-
-  const line = new THREE.Line(
-    geometry,
-    new THREE.LineBasicMaterial({ color: 0xffffff })
-  );
-
-  scene.add(line);
-}
-
-addLine(-9,-14,9,-14);
-addLine(9,-14,9,14);
-addLine(9,14,-9,14);
-addLine(-9,14,-9,-14);
-addLine(-9,0,9,0);
-
-// CERCLE CENTRAL
-const circle = new THREE.Mesh(
-  new THREE.RingGeometry(2.4, 2.46, 64),
-  new THREE.MeshBasicMaterial({
-    color: 0xffffff,
-    side: THREE.DoubleSide
-  })
-);
-
-circle.rotation.x = -Math.PI / 2;
-circle.position.y = 0.04;
-scene.add(circle);
-
-// BALLON
-const ball = new THREE.Mesh(
-  new THREE.SphereGeometry(0.35, 24, 24),
-  new THREE.MeshStandardMaterial({ color: 0xffffff })
-);
-
-ball.position.set(0, 0.35, 2);
-scene.add(ball);
-
-// JOUEUR
-const player = new THREE.Group();
-
-const body = new THREE.Mesh(
-  new THREE.CylinderGeometry(0.35, 0.4, 1.2, 16),
-  new THREE.MeshStandardMaterial({ color: 0x1555dd })
-);
-
-body.position.y = 1;
-player.add(body);
-
-const head = new THREE.Mesh(
-  new THREE.SphereGeometry(0.28, 16, 16),
-  new THREE.MeshStandardMaterial({ color: 0xffc58b })
-);
-
-head.position.y = 1.8;
-player.add(head);
-
-player.position.set(0, 0, 5);
-scene.add(player);
-
-// AFFICHER LE MATCH
-window.startGame = function() {
-  menuScreen.style.display = 'none';
-  gameScreen.style.display = 'block';
-  resize();
-};
-
-// RETOUR AU MENU
-window.backToMenu = function() {
-  gameScreen.style.display = 'none';
-  menuScreen.style.display = 'flex';
-};
-
-function resize() {
-  camera.aspect = innerWidth / innerHeight;
-  camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-}
-
-window.addEventListener('resize', resize);
-
-function animate() {
-  requestAnimationFrame(animate);
-  ball.rotation.x += 0.01;
-  renderer.render(scene, camera);
-}
-
-animate();
-</script>
-
-<div id="career" style="
-display:none;position:fixed;inset:0;z-index:30;
-background:#071b16;color:white;
-font-family:Arial;padding:18px;overflow:auto">
-
-<button onclick="closeCareer()" style="
-padding:12px;background:#d6ae45;border:0;border-radius:8px">
-← RETOUR
-</button>
-
-<h1 style="color:#e8c45d">ROYAL LIONS FC</h1>
-<p>MODE CARRIÈRE • FORMATION 4-3-3</p>
-
-<div style="
-background:#16783d;padding:15px;border-radius:12px;
-text-align:center">
-<h2>⚽ TON ÉQUIPE</h2>
-<h3>4 - 3 - 3</h3>
-<div style="font-size:25px">🥅</div>
-<p>Alex Morgan — GARDIEN</p>
-<p>Daniel Cruz • Marcus Silva</p>
-<p>Kevin James • Lucas Moreau</p>
-<p>David King • Samuel Costa • Noah Williams</p>
-<p>Rafael Santos • Ethan Brown • Leo Martin</p>
-</div>
-
-<h2 style="color:#e8c45d">EFFECTIF</h2>
-<div id="players"></div>
-
-<button onclick="alert('Le championnat arrive bientôt !')"
-style="width:100%;padding:16px;margin-top:15px;
-background:#d6ae45;border:0;border-radius:8px;font-weight:bold">
-COMMENCER LA SAISON
-</button>
-</div>
+<button onclick="show('menu')">RETOUR</button>
+</section>
 
 <script>
-const squad = [
-["Alex Morgan","GARDIEN"],
-["Daniel Cruz","DÉFENSEUR"],
-["Marcus Silva","DÉFENSEUR"],
-["Kevin James","DÉFENSEUR"],
-["Lucas Moreau","DÉFENSEUR"],
-["David King","MILIEU"],
-["Samuel Costa","MILIEU"],
-["Noah Williams","MILIEU"],
-["Rafael Santos","ATTAQUANT"],
-["Ethan Brown","ATTAQUANT"],
-["Leo Martin","ATTAQUANT"]
+function show(id){
+document.querySelectorAll('.screen').forEach(s=>s.style.display='none');
+document.getElementById(id).style.display='block';
+}
+
+const teams=[
+"Royal Lions FC","Paris Royal FC","London City",
+"Madrid Stars","Barcelona United","Munich Giants",
+"Milan Legends","Turin Warriors","Liverpool Reds",
+"Manchester Blue","Dortmund Yellow","Lisbon Eagles",
+"Porto Dragons","Amsterdam FC","Naples Warriors",
+"Rome Gladiators","Istanbul Lions","Cairo Kings",
+"Tokyo FC","New York Stars","São Paulo FC"
 ];
 
-document.getElementById("players").innerHTML =
-squad.map(p => `
-<div style="background:#18352c;padding:12px;
-margin:7px 0;border-radius:8px">
-⚽ ${p[0]} — ${p[1]}
+document.getElementById("teams").innerHTML=
+teams.map((team,i)=>`
+<div class="team">
+<strong>${i+1}. ${team}</strong>
 </div>`).join("");
-
-window.openCareer = function(){
-document.getElementById("career").style.display="block";
-};
-
-window.closeCareer = function(){
-document.getElementById("career").style.display="none";
-};
 </script>
-<!-- CHAMPIONNAT FOOTBALL 2027 PRO -->
-<div id="championship" style="
-display:none;position:fixed;inset:0;z-index:40;
-background:#071b16;color:white;padding:18px;
-font-family:Arial;overflow:auto">
 
-<button onclick="closeChampionship()" style="
-padding:12px;background:#d6ae45;border:0;
-border-radius:8px;font-weight:bold">
-← RETOUR
-</button>
-
-<h1 style="color:#e8c45d">CHAMPIONNAT</h1>
-<p>FOOTBALL 2027 PRO • 21 ÉQUIPES</p>
-
-<div id="teamList"></div>
-</div>
-
-<script>
-const teams = [
-"Royal Lions FC",
-"Paris Royal FC",
-"London City",
-"Madrid Stars",
-"Barcelona United",
-"Munich Giants",
-"Milan Legends",
-"Turin Warriors",
-"Liverpool Reds",
-"Manchester Blue",
-"Dortmund Yellow",
-"Lisbon Eagles",
-"Porto Dragons",
-"Amsterdam FC",
-"Naples Warriors",
-"Rome Gladiators",
-"Istanbul Lions",
-"Cairo Kings",
-"Tokyo FC",
-"New York Stars",
-"São Paulo FC"
-];
-
-document.getElementById("teamList").innerHTML =
-teams.map((team, index) => `
-<div style="
-background:#18352c;padding:15px;
-margin:9px 0;border-radius:10px">
-<strong>${index + 1}. ${team}</strong>
-<p>Effectif : 18 joueurs prévus</p>
-</div>
-`).join("");
-
-window.openChampionship = function(){
-document.getElementById("championship").style.display="block";
-};
-
-window.closeChampionship = function(){
-document.getElementById("championship").style.display="none";
-};
-</script>  
 </body>
 </html>
