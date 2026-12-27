@@ -72,6 +72,7 @@ button{
 .hotspots{
  position:absolute;
  inset:0;
+ z-index:4;
  display:grid;
  grid-template-columns:repeat(3,1fr);
  grid-template-rows:repeat(4,1fr);
@@ -80,22 +81,19 @@ button{
 }
 
 .hotspots button{
- opacity:0;
- background:transparent;
- border:0;
+ opacity:.22;
+ background:#ffd45b;
+ border:2px solid white;
  border-radius:8px;
- padding:0;
+ padding:3px;
  min-width:0;
  min-height:0;
  width:100%;
  height:100%;
+ font-size:10px;
+ color:#111;
+ pointer-events:auto;
 }
-
-.hotspots button:focus-visible{
- opacity:.25;
- outline:2px solid gold;
-}
-
 /* AUTRES ÉCRANS */
 
 .topbar{
@@ -265,59 +263,19 @@ h1,h2{
    🪙 0 &nbsp; 💎 0
   </div>
 
-  <div class="hotspots">
-
-   <button aria-label="Mode carrière"
-    onclick="show('career')"></button>
-
-   <button aria-label="Prochain match"
-    onclick="startMatch()"></button>
-
-   <button aria-label="Événements"
-    onclick="show('events')"></button>
-
-   <button aria-label="Football Live"
-    onclick="show('live')"></button>
-
-   <button aria-label="Club de rêve"
-    onclick="show('dream')"></button>
-
-   <button aria-label="Clans"
-    onclick="show('clans')"></button>
-
-   <button aria-label="Défis"
-    onclick="show('challenges')"></button>
-
-   <button aria-label="Équipe"
-    onclick="show('team')"></button>
-
-   <button aria-label="Transferts"
-    onclick="show('transfers')"></button>
-
-   <button aria-label="Mon club"
-    onclick="show('myclub')"></button>
-
-  </div>
- </div>
-
-</section>
-
-<!-- CARRIÈRE -->
-
-<section id="career" class="screen">
-
- <h1>MODE CARRIÈRE</h1>
-
- <div class="panel">
-  <h2>🦁 ROYAL LIONS FC</h2>
-  <p>SAISON 1</p>
-  <p>Objectif : progresser avec ton équipe.</p>
-  <button onclick="startMatch()">JOUER UN MATCH</button>
- </div>
-
- <button onclick="show('menu')">RETOUR</button>
-
-</section>
+   <div class="hotspots">
+  <button onclick="show('career')">CARRIÈRE</button>
+<button onclick="startMatch()">MATCH</button>
+<button onclick="show('events')">ÉVÉNEMENTS</button>
+<button onclick="show('live')">FOOTBALL LIVE</button>
+<button onclick="show('dream')">CLUB DE RÊVE</button>
+<button onclick="show('clans')">CLANS</button>
+<button onclick="show('challenges')">DÉFIS</button>
+<button onclick="show('team')">ÉQUIPE</button>
+<button onclick="show('transfers')">TRANSFERTS</button>
+<button onclick="show('myclub')">MON CLUB</button>
+<button onclick="show('shop')">BOUTIQUE</button>
+<button onclick="show('settings')">PARAMÈTRES</button>
 
 <!-- MATCH 3D -->
 
@@ -519,12 +477,20 @@ h1,h2{
 
 function show(id){
 
- document.querySelectorAll(".screen").forEach(s=>{
-  s.style.display="none";
+ const target=document.getElementById(id);
+
+ if(!target){
+  alert("Page introuvable : "+id);
+  return;
+ }
+
+ document.querySelectorAll(".screen").forEach(screen=>{
+  screen.style.display="none";
  });
 
- document.getElementById(id).style.display="block";
+ target.style.display="block";
 
+ window.scrollTo(0,0);
 }
 
 // PORTEFEUILLE À ZÉRO
