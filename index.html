@@ -1,60 +1,363 @@
+
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Football 2027 Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>FOOTBALL 2027 PRO</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#071b12;color:white;font-family:Arial}
-button{padding:12px;border:0;border-radius:9px;background:#e8b323;color:#111;font-weight:bold;margin:5px}
-.screen{display:none;min-height:100vh;padding:15px;text-align:center}
+body{
+ margin:0;
+ background:#06101e;
+ color:white;
+ font-family:Arial,sans-serif;
+}
+button{
+ border:1px solid #d5a72c;
+ border-radius:8px;
+ padding:12px;
+ background:linear-gradient(135deg,#f5c64a,#a96b0b);
+ color:#111;
+ font-weight:bold;
+ cursor:pointer;
+}
+.screen{display:none;min-height:100vh;padding:12px}
 #menu{display:block}
-h1{color:#f4c542}
-.team{background:#153d2b;padding:14px;margin:8px;border-radius:10px}
-#game{height:65vh;min-height:350px;background:#176b35;position:relative;overflow:hidden}
+.topbar{
+ display:flex;justify-content:space-between;
+ align-items:center;gap:7px;flex-wrap:wrap;
+ background:#101d30;padding:10px;border-bottom:2px solid #c89527;
+}
+.wallet{font-size:15px;font-weight:bold}
+.logo{
+ text-align:center;font-size:27px;font-weight:1000;
+ color:#f4c542;font-style:italic;
+ padding:14px 3px;text-shadow:2px 2px #8b4100;
+}
+.profile{
+ background:#172b45;border:1px solid #b58b35;
+ border-radius:9px;padding:10px;text-align:center;
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:9px;
+}
+.tile{
+ min-height:125px;
+ padding:12px 8px;
+ border:2px solid #a87a2b;
+ border-radius:10px;
+ background:linear-gradient(145deg,#172a46,#050b16);
+ display:flex;flex-direction:column;
+ justify-content:space-between;
+ text-align:left;
+ cursor:pointer;
+}
+.tile h3{font-size:14px;margin:0;color:#ffd45b}
+.tile p{font-size:12px;margin:8px 0}
+.tile strong{font-size:19px}
+.red{border-color:#e43c36}
+.blue{border-color:#168bd5}
+.green{border-color:#46b94c}
+.purple{border-color:#a45bda}
+.gold{border-color:#d5aa25}
+.bottom{
+ position:sticky;bottom:0;
+ display:flex;justify-content:space-around;
+ background:#07111f;padding:12px 2px;
+ border-top:2px solid #a77d2c;
+ margin:15px -12px -12px;
+}
+.bottom button{
+ background:transparent;color:white;border:0;
+ padding:7px 3px;font-size:11px;
+}
+h1,h2{color:#f5c94d;text-align:center}
+.panel{
+ background:#14253b;border:1px solid #a77d2c;
+ border-radius:10px;padding:15px;margin:10px 0;
+}
+.team{
+ padding:12px;margin:7px 0;
+ background:#162c43;border-radius:8px;
+}
+#game{
+ position:relative;width:100%;height:58vh;
+ min-height:330px;overflow:hidden;
+ background:#176b35;border-radius:10px;
+}
 #game canvas{display:block;width:100%;height:100%}
-#controls{display:flex;justify-content:space-around;align-items:center;position:absolute;bottom:15px;left:0;width:100%;pointer-events:none}
-#controls button{pointer-events:auto;width:65px;height:55px;font-size:20px;opacity:.9}
+#controls{
+ position:absolute;bottom:8px;left:0;width:100%;
+ display:flex;justify-content:space-around;
+ align-items:end;flex-wrap:wrap;gap:3px;
+ pointer-events:none;
+}
+#controls button{
+ pointer-events:auto;width:48px;height:48px;
+ padding:3px;font-size:15px;
+}
+#controls .action{width:65px;font-size:11px}
+#score{
+ background:#14253b;text-align:center;
+ padding:10px;font-size:20px;font-weight:bold;
+}
+#clock{text-align:center;font-size:19px}
+.notice{color:#ffdf74;text-align:center}
+@media(max-width:520px){
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .logo{font-size:23px}
+ .tile{min-height:115px}
+}
 </style>
 </head>
+
 <body>
 
+<!-- MENU PRINCIPAL -->
 <section id="menu" class="screen">
-<h1>FOOTBALL 2027 PRO</h1>
-<img src="menu.png" style="width:100%;max-width:600px" alt="Menu">
-<br>
 
+ <div class="topbar">
+  <button onclick="show('settings')">⚙️</button>
+  <button onclick="show('rewards')">🎁</button>
+  <button onclick="show('rewards')">✉️</button>
+
+  <div class="wallet">
+   🪙 <span id="coins">976</span>
+   💎 <span id="diamonds">27</span>
+  </div>
+ </div>
+
+ <div class="logo">FOOTBALL 2027 PRO</div>
+
+ <div class="profile">
+  🦁 ROYAL LIONS FC
+  <div style="color:#ffd43b">★★★★★</div>
+  NIVEAU 1
+ </div>
+
+ <div class="grid" style="margin-top:12px">
+
+  <div class="tile red" onclick="show('career')">
+   <h3>MODE CARRIÈRE</h3>
+   <strong>🦁 ROYAL LIONS FC</strong>
+   <p>Dirigez votre club et remportez le championnat.</p>
+  </div>
+
+  <div class="tile gold" onclick="startMatch()">
+   <h3>PROCHAIN MATCH</h3>
+   <strong>🦁 VS ⚽</strong>
+   <p>JOUER MAINTENANT</p>
+  </div>
+
+  <div class="tile blue" onclick="show('events')">
+   <h3>ÉVÉNEMENTS</h3>
+   <strong>🏆</strong>
+   <p>Récompenses et compétitions.</p>
+  </div>
+
+  <div class="tile blue" onclick="show('live')">
+   <h3>FOOTBALL LIVE</h3>
+   <strong>⚽ LIVE</strong>
+   <p>Défis et matchs en direct. Prototype.</p>
+  </div>
+
+  <div class="tile green" onclick="show('dream')">
+   <h3>CLUB DE RÊVE</h3>
+   <strong>🪙 500</strong>
+   <p>Découvre les avantages du club.</p>
+  </div>
+
+  <div class="tile purple" onclick="show('clans')">
+   <h3>CLANS</h3>
+   <strong>🛡️</strong>
+   <p>Rejoins un clan. Prototype.</p>
+  </div>
+
+  <div class="tile" onclick="show('challenges')">
+   <h3>DÉFIS</h3>
+   <strong>📋</strong>
+   <p>Défis quotidiens et saisonniers.</p>
+  </div>
+
+  <div class="tile" onclick="show('team')">
+   <h3>ÉQUIPE</h3>
+   <strong>👕</strong>
+   <p>Consulte ton équipe.</p>
+  </div>
+
+  <div class="tile" onclick="show('transfers')">
+   <h3>TRANSFERTS</h3>
+   <strong>🔄</strong>
+   <p>Améliore ton équipe.</p>
+  </div>
+
+  <div class="tile gold" onclick="show('myclub')">
+   <h3>MON CLUB</h3>
+   <strong>🏟️</strong>
+   <p>Stade, entraînement et améliorations.</p>
+  </div>
+
+  <div class="tile" onclick="show('championship')">
+   <h3>CHAMPIONNAT</h3>
+   <strong>🏆 21 CLUBS</strong>
+   <p>Voir les équipes participantes.</p>
+  </div>
+
+ </div>
+
+ <nav class="bottom">
+  <button onclick="show('menu')">🏠<br>ACCUEIL</button>
+  <button onclick="show('shop')">🛒<br>BOUTIQUE</button>
+  <button onclick="show('team')">👥<br>ÉQUIPE</button>
+  <button onclick="show('transfers')">🔄<br>TRANSFERTS</button>
+  <button onclick="show('clans')">🛡️<br>CLAN</button>
+  <button onclick="show('settings')">⚙️<br>PARAMÈTRES</button>
+ </nav>
 </section>
 
+<!-- CARRIÈRE -->
 <section id="career" class="screen">
-<h1>MODE CARRIÈRE</h1>
-<h2>Royal Lions FC</h2>
-<p>Bienvenue dans ton club !</p>
-
-<button onclick="show('menu')">RETOUR</button>
+ <h1>MODE CARRIÈRE</h1>
+ <div class="panel">
+  <h2>🦁 ROYAL LIONS FC</h2>
+  <p>SAISON 1</p>
+  <p>Objectif : remporter le championnat.</p>
+  <button onclick="show('championship')">CHAMPIONNAT</button>
+  <button onclick="startMatch()">JOUER UN MATCH</button>
+ </div>
+ <button onclick="show('menu')">RETOUR</button>
 </section>
 
+<!-- CHAMPIONNAT -->
 <section id="championship" class="screen">
-<h1>CHAMPIONNAT</h1>
-<div id="teams"></div>
-<button onclick="show('menu')">RETOUR</button>
+ <h1>CHAMPIONNAT</h1>
+ <div id="teams"></div>
+ <button onclick="show('menu')">RETOUR</button>
 </section>
 
+<!-- MATCH 3D -->
 <section id="match" class="screen">
-<h1>MATCH 3D</h1>
-<div id="game">
-<div id="controls">
-<button id="left">◀</button>
-<button id="up">▲</button>
-<button id="down">▼</button>
-<button id="right">▶</button>
-</div>
-</div>
-<button onclick="show('menu')">QUITTER LE MATCH</button>
+ <h1>MATCH 3D</h1>
+ <div id="score">ROYAL LIONS 0 - 0 ADVERSAIRE</div>
+ <p id="clock">00:00</p>
+
+ <div id="game">
+  <div id="controls">
+   <button id="left">◀</button>
+   <button id="up">▲</button>
+   <button id="down">▼</button>
+   <button id="right">▶</button>
+   <button class="action" onclick="passBall()">PASSE</button>
+   <button class="action" onclick="shootBall()">TIR</button>
+  </div>
+ </div>
+
+ <p class="notice">Termine ton match pour recevoir tes récompenses.</p>
+ <button onclick="finishMatch()">TERMINER LE MATCH</button>
+ <button onclick="quitMatch()">QUITTER</button>
 </section>
+
+<!-- AUTRES MENUS -->
+<section id="live" class="screen">
+ <h1>FOOTBALL LIVE</h1>
+ <div class="panel">
+  <h2>⚽ FOOTBALL LIVE</h2>
+  <p>Le mode en ligne sera ajouté dans une prochaine version.</p>
+ </div>
+ <button onclick="startMatch()">MATCH 3D</button>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="events" class="screen">
+ <h1>ÉVÉNEMENTS</h1>
+ <div class="panel">🏆 Événements et récompenses à venir.</div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="dream" class="screen">
+ <h1>CLUB DE RÊVE</h1>
+ <div class="panel">Découvre les avantages du club.</div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="clans" class="screen">
+ <h1>CLANS</h1>
+ <div class="panel">Le système de clans sera développé prochainement.</div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="challenges" class="screen">
+ <h1>DÉFIS</h1>
+ <div class="panel">Termine des matchs pour progresser.</div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="team" class="screen">
+ <h1>MON ÉQUIPE</h1>
+ <div class="panel">
+  <p>🧤 Gardien : Alex Morgan</p>
+  <p>🛡️ Défense : Daniel Cruz, Marcus Silva</p>
+  <p>⚽ Milieu : David King, Samuel Costa</p>
+  <p>🔥 Attaque : Rafael Santos, Ethan Brown</p>
+ </div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="transfers" class="screen">
+ <h1>TRANSFERTS</h1>
+ <div class="panel">Le marché des transferts sera développé prochainement.</div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="myclub" class="screen">
+ <h1>MON CLUB</h1>
+ <div class="panel">🏟️ Stade Royal Lions FC</div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="shop" class="screen">
+ <h1>BOUTIQUE</h1>
+ <div class="panel">
+  🪙 Pièces : <span id="shopCoins"></span><br>
+  💎 Diamants : <span id="shopDiamonds"></span>
+  <p>Les récompenses sont gagnées en terminant les matchs.</p>
+ </div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="rewards" class="screen">
+ <h1>RÉCOMPENSES</h1>
+ <div class="panel">
+  🪙 +100 pièces après chaque match terminé.<br><br>
+  💎 +5 diamants après chaque match terminé.
+ </div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<section id="settings" class="screen">
+ <h1>PARAMÈTRES</h1>
+ <div class="panel">
+  FOOTBALL 2027 PRO<br>
+  Version prototype
+ </div>
+ <button onclick="show('menu')">RETOUR</button>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 
 <script>
+// NAVIGATION
+function show(id){
+ document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
+ document.getElementById(id).style.display="block";
+ updateWallet();
+}
+
+// ÉQUIPES
 const teams=[
 "Royal Lions FC","Paris Royal FC","London City",
 "Madrid Stars","Barcelona United","Munich Giants",
@@ -66,116 +369,229 @@ const teams=[
 ];
 
 document.getElementById("teams").innerHTML=teams.map((t,i)=>
-`<div class="team">${i+1}. ${t}</div>`).join("");
+ `<div class="team">${i+1}. ${t}</div>`
+).join("");
 
-function show(id){
-document.querySelectorAll(".screen").forEach(s=>s.style.display="none");
-document.getElementById(id).style.display="block";
+// PORTEFEUILLE
+let coins=Number(localStorage.getItem("coins") ?? 976);
+let diamonds=Number(localStorage.getItem("diamonds") ?? 27);
+
+function updateWallet(){
+ document.getElementById("coins").textContent=coins;
+ document.getElementById("diamonds").textContent=diamonds;
+ document.getElementById("shopCoins").textContent=coins;
+ document.getElementById("shopDiamonds").textContent=diamonds;
+ localStorage.setItem("coins",coins);
+ localStorage.setItem("diamonds",diamonds);
 }
+updateWallet();
 
-let scene,camera,renderer,player,ball,animation;
+// MATCH
+let scene,camera,renderer,player,ball;
+let seconds=0,clockTimer=null;
+let matchActive=false;
+let matchRewarded=false;
+let homeScore=0,awayScore=0;
+let ballVelocity=0;
+
 function startMatch(){
-show("match");
-if(!renderer){init3D();}
+ show("match");
+ matchActive=true;
+ matchRewarded=false;
+ seconds=0;
+ homeScore=0;
+ awayScore=0;
+ ballVelocity=0;
+ updateScore();
+ if(!renderer)init3D();
+ if(player)player.position.set(0,.9,7);
+ if(ball)ball.position.set(0,.25,5.8);
+ clearInterval(clockTimer);
+ clockTimer=setInterval(()=>{
+  if(!matchActive)return;
+  seconds++;
+  document.getElementById("clock").textContent=
+   String(Math.floor(seconds/60)).padStart(2,"0")+":"+
+   String(seconds%60).padStart(2,"0");
+ },1000);
 }
 
+function updateScore(){
+ document.getElementById("score").textContent=
+ "ROYAL LIONS "+homeScore+" - "+awayScore+" ADVERSAIRE";
+}
+
+function finishMatch(){
+ if(!matchActive || matchRewarded)return;
+ matchActive=false;
+ matchRewarded=true;
+ clearInterval(clockTimer);
+ coins+=100;
+ diamonds+=5;
+ updateWallet();
+ alert("MATCH TERMINÉ !\n+100 pièces\n+5 diamants");
+ show("menu");
+}
+
+function quitMatch(){
+ matchActive=false;
+ clearInterval(clockTimer);
+ show("menu");
+}
+
+// SCÈNE 3D
 function init3D(){
-const host=document.getElementById("game");
-scene=new THREE.Scene();
-scene.background=new THREE.Color(0x87ceeb);
+ const host=document.getElementById("game");
+ scene=new THREE.Scene();
+ scene.background=new THREE.Color(0x87ceeb);
 
-camera=new THREE.PerspectiveCamera(60,host.clientWidth/host.clientHeight,.1,1000);
-camera.position.set(0,8,13);
-camera.lookAt(0,0,0);
+ camera=new THREE.PerspectiveCamera(
+  60,host.clientWidth/host.clientHeight,.1,1000
+ );
+ camera.position.set(0,9,15);
+ camera.lookAt(0,0,0);
 
-renderer=new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(host.clientWidth,host.clientHeight);
-host.insertBefore(renderer.domElement,host.firstChild);
+ renderer=new THREE.WebGLRenderer({antialias:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+ renderer.setSize(host.clientWidth,host.clientHeight);
+ host.insertBefore(renderer.domElement,host.firstChild);
 
-scene.add(new THREE.HemisphereLight(0xffffff,0x335533,2));
+ scene.add(new THREE.HemisphereLight(0xffffff,0x335533,2));
 
-const light=new THREE.DirectionalLight(0xffffff,2);
-light.position.set(5,10,5);
-scene.add(light);
+ const light=new THREE.DirectionalLight(0xffffff,2);
+ light.position.set(5,10,5);
+ scene.add(light);
 
-const grass=new THREE.Mesh(
-new THREE.PlaneGeometry(18,28),
-new THREE.MeshStandardMaterial({color:0x16823a})
-);
-grass.rotation.x=-Math.PI/2;
-scene.add(grass);
+ const grass=new THREE.Mesh(
+  new THREE.PlaneGeometry(18,28),
+  new THREE.MeshStandardMaterial({color:0x16823a})
+ );
+ grass.rotation.x=-Math.PI/2;
+ scene.add(grass);
 
-function line(x,z,w,d){
-const m=new THREE.Mesh(
-new THREE.BoxGeometry(w,.025,d),
-new THREE.MeshBasicMaterial({color:0xffffff})
-);
-m.position.set(x,.025,z);
-scene.add(m);
-}
-line(0,-14,18,.12);
-line(0,14,18,.12);
-line(-9,0,.12,28);
-line(9,0,.12,28);
-line(0,0,18,.08);
+ function line(x,z,w,d){
+  const m=new THREE.Mesh(
+   new THREE.BoxGeometry(w,.025,d),
+   new THREE.MeshBasicMaterial({color:0xffffff})
+  );
+  m.position.set(x,.025,z);
+  scene.add(m);
+ }
 
-const circle=new THREE.Mesh(
-new THREE.RingGeometry(2.9,3,.04,80),
-new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide})
-);
-circle.rotation.x=-Math.PI/2;
-circle.position.y=.04;
-scene.add(circle);
+ line(0,-14,18,.12);
+ line(0,14,18,.12);
+ line(-9,0,.12,28);
+ line(9,0,.12,28);
+ line(0,0,18,.08);
 
-player=new THREE.Mesh(
-new THREE.CapsuleGeometry(.45,.8,4,8),
-new THREE.MeshStandardMaterial({color:0x173cff})
-);
-player.position.set(0,.9,7);
-scene.add(player);
+ const circle=new THREE.Mesh(
+  new THREE.RingGeometry(2.9,3,48),
+  new THREE.MeshBasicMaterial({
+   color:0xffffff,side:THREE.DoubleSide
+  })
+ );
+ circle.rotation.x=-Math.PI/2;
+ circle.position.y=.04;
+ scene.add(circle);
 
-ball=new THREE.Mesh(
-new THREE.SphereGeometry(.25,24,24),
-new THREE.MeshStandardMaterial({color:0xffffff})
-);
-ball.position.set(0,.25,5.8);
-scene.add(ball);
+ // JOUEUR
+ player=new THREE.Mesh(
+  new THREE.CapsuleGeometry(.45,.8,4,8),
+  new THREE.MeshStandardMaterial({color:0x173cff})
+ );
+ player.position.set(0,.9,7);
+ scene.add(player);
 
-animate();
+ // BALLON
+ ball=new THREE.Mesh(
+  new THREE.SphereGeometry(.25,24,24),
+  new THREE.MeshStandardMaterial({color:0xffffff})
+ );
+ ball.position.set(0,.25,5.8);
+ scene.add(ball);
+
+ animate();
 }
 
 function animate(){
-animation=requestAnimationFrame(animate);
-if(renderer)renderer.render(scene,camera);
+ requestAnimationFrame(animate);
+ if(ball && ballVelocity!==0){
+  ball.position.z-=ballVelocity;
+  ballVelocity*=.97;
+  if(ball.position.z < -13){
+   homeScore++;
+   updateScore();
+   ball.position.set(0,.25,5.8);
+   ballVelocity=0;
+  }
+  if(ball.position.z > 14){
+   ball.position.set(0,.25,5.8);
+   ballVelocity=0;
+  }
+ }
+ if(renderer)renderer.render(scene,camera);
 }
 
+// DÉPLACEMENTS TACTILES
 const moves={
-left:[-0.12,0],right:[0.12,0],
-up:[0,-0.12],down:[0,0.12]
+ left:[-.12,0],
+ right:[.12,0],
+ up:[0,-.12],
+ down:[0,.12]
 };
 
 Object.keys(moves).forEach(id=>{
-const btn=document.getElementById(id);
-let timer;
-btn.addEventListener("pointerdown",e=>{
-e.preventDefault();
-const move=()=>{
-if(player){
-player.position.x+=moves[id][0];
-player.position.z+=moves[id][1];
-player.position.x=Math.max(-8,Math.min(8,player.position.x));
-player.position.z=Math.max(-13,Math.min(13,player.position.z));
+ const btn=document.getElementById(id);
+ let timer=null;
+
+ function move(){
+  if(!player || !matchActive)return;
+  player.position.x=Math.max(-8,Math.min(8,
+   player.position.x+moves[id][0]));
+  player.position.z=Math.max(-13,Math.min(13,
+   player.position.z+moves[id][1]));
+ }
+
+ btn.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  move();
+  timer=setInterval(move,50);
+ });
+
+ ["pointerup","pointerleave","pointercancel"].forEach(event=>{
+  btn.addEventListener(event,()=>{
+   clearInterval(timer);
+   timer=null;
+  });
+ });
+});
+
+// PASSE
+function passBall(){
+ if(!player || !ball || !matchActive)return;
+ ball.position.x=player.position.x;
+ ball.position.z=player.position.z-1;
+ ballVelocity=.12;
 }
-};
-move();
-timer=setInterval(move,50);
-});
-["pointerup","pointerleave","pointercancel"].forEach(event=>{
-btn.addEventListener(event,()=>clearInterval(timer));
-});
+
+// TIR
+function shootBall(){
+ if(!player || !ball || !matchActive)return;
+ ball.position.x=player.position.x;
+ ball.position.z=player.position.z-1;
+ ballVelocity=.35;
+}
+
+// REDIMENSIONNEMENT
+window.addEventListener("resize",()=>{
+ if(renderer && camera){
+  const host=document.getElementById("game");
+  camera.aspect=host.clientWidth/host.clientHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(host.clientWidth,host.clientHeight);
+ }
 });
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 </body>
 </html>
