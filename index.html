@@ -429,6 +429,66 @@ window.closeCareer = function(){
 document.getElementById("career").style.display="none";
 };
 </script>
-  
+<!-- CHAMPIONNAT FOOTBALL 2027 PRO -->
+<div id="championship" style="
+display:none;position:fixed;inset:0;z-index:40;
+background:#071b16;color:white;padding:18px;
+font-family:Arial;overflow:auto">
+
+<button onclick="closeChampionship()" style="
+padding:12px;background:#d6ae45;border:0;
+border-radius:8px;font-weight:bold">
+← RETOUR
+</button>
+
+<h1 style="color:#e8c45d">CHAMPIONNAT</h1>
+<p>FOOTBALL 2027 PRO • 21 ÉQUIPES</p>
+
+<div id="teamList"></div>
+</div>
+
+<script>
+const teams = [
+"Royal Lions FC",
+"Paris Royal FC",
+"London City",
+"Madrid Stars",
+"Barcelona United",
+"Munich Giants",
+"Milan Legends",
+"Turin Warriors",
+"Liverpool Reds",
+"Manchester Blue",
+"Dortmund Yellow",
+"Lisbon Eagles",
+"Porto Dragons",
+"Amsterdam FC",
+"Naples Warriors",
+"Rome Gladiators",
+"Istanbul Lions",
+"Cairo Kings",
+"Tokyo FC",
+"New York Stars",
+"São Paulo FC"
+];
+
+document.getElementById("teamList").innerHTML =
+teams.map((team, index) => `
+<div style="
+background:#18352c;padding:15px;
+margin:9px 0;border-radius:10px">
+<strong>${index + 1}. ${team}</strong>
+<p>Effectif : 18 joueurs prévus</p>
+</div>
+`).join("");
+
+window.openChampionship = function(){
+document.getElementById("championship").style.display="block";
+};
+
+window.closeChampionship = function(){
+document.getElementById("championship").style.display="none";
+};
+</script>  
 </body>
 </html>
